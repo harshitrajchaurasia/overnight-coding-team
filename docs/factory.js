@@ -29,7 +29,7 @@ const START = 'Your list is now eight clear tasks. You close your laptop.';
 const DARK = [172, 290], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clock = m => String((22 + Math.floor(m / 60)) % 24).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
 const node = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
-let now = 0, timer, picked, answer, hold = 0, at = {};
+let onScreen = true, now = 0, timer, picked, answer, hold = 0, at = {};
 
 // ---- build the parts that repeat
 for (let i = 1; i < 5; i++) {
@@ -65,9 +65,9 @@ const GATE = ['Code and types', 'All unit tests', 'Tries the page', 'No skipped 
 // ---- draw
 const SKY = [[0, '#2b2a5e', '#d9776b'], [80, '#12183f', '#4a3f7d'], [300, '#0b102f', '#1f2960'], [430, '#1c2c66', '#8a5f86'], [540, '#2d62a3', '#f3b27a']];
 function sky() {
-  let i = 1; while (SKY[i][0] < now) i++; const [m0, a, b] = SKY[i - 1], [m1, c, d] = SKY[i], p = 100 * (now - m0) / (m1 - m0), t = now / 540, s = $('sky').style;
+  let i = 1; while (SKY[i][0] < now) i++; const [m0, a, b] = SKY[i - 1], [m1, c, d] = SKY[i], p = 100 * (now - m0) / (m1 - m0), s = $('sky').style;
   s.setProperty('--sky1', `color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2', `color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mx', 4 + t * 68 + '%'); s.setProperty('--my', -1 - Math.sin(t * Math.PI) * .6 + 'rem'); s.setProperty('--mo', Math.min(1, (540 - now) / 120));
+  s.setProperty('--mo', Math.min(1, (540 - now) / 120));
 }
 const text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 function draw() {
@@ -94,16 +94,15 @@ function draw() {
   for (let i = 1; i < 5; i++) { const s = 'w' + i, k = Object.keys(at).find(k => at[k].s === s), o = at[k];
     text(part(s, '.screen'), dark ? 'paused' : k ? typed(k, o) : 'free'); part(s, '.screen').classList.toggle('no', !!o && /refused|ended/.test(typed(k, o)));
     const n = k ? TASKS[k][1] : 0, full = k ? Math.floor((o.pass > 1 ? .5 + o.p / 2 : o.p) * n) : 0, P = part(s, '.points'); if (P.children.length !== n) P.replaceChildren(...Array.from({ length: n }, () => node('i'))); [...P.children].forEach((c, j) => c.className = j < full ? 'ok' : ''); }
-  for (const [s, L] of [['check', GATE], ['review', READ]]) { const k = Object.keys(at).find(k => at[k].s === s), U = part(s, '.checks'); if (!U.children.length) U.append(...L.map(t => node('li', t)));
+  for (const [s, L] of [['check', GATE], ['review', READ]]) { const k = Object.keys(at).find(k => at[k].s === s), U = part(s, '.checks'); if (!U.children.length) U.append(...L.map(t => { const l = node('li'); l.title = t; return l; }));
     [...U.children].forEach((l, i) => l.className = k && at[k].p * 4 > i ? 'ok' : ''); }
 
   const mine = Object.keys(at).find(k => at[k].s === 'boss');
   text($('boss'), dark ? 'Out of usage until 02:50' : mine ? (mine === 'f' ? 'Decides this one is for you' : mine === 's' ? 'Checks the finding in the code' : 'Reads every changed line') : now >= 540 ? 'The night report is ready' : now >= 500 ? 'Puts the app live' : now < 10 ? 'Has written eight tasks' : 'Waits for finished work');
   text($('you'), now >= 540 ? (answer ? 'Answered, off to coffee' : 'Awake, one question') : now < 25 ? 'Going to bed' : 'Asleep'); bay.owner.classList.toggle('awake', now >= 520 || now < 25);
   const next = 10 - Math.floor(now % 10); $('hand').style.transform = `rotate(${now % 10 * 36}deg)`;
-  text($('pilot'), dark ? `Everything else is off. I look again in ${next} min.` : `Starts tasks, restarts crashes, waits out limits. Wakes again in ${next} min.`);
+  text($('pilot'), dark ? `Waits for the limit, looks again in ${next} min` : `Wakes in ${next} min`);
 
-  $('veil').style.left = pct(now);
 }
 
 // ---- belts, measured from where the machines stand
@@ -139,10 +138,12 @@ function carry(k, a, b) {
 
 // ---- controls
 const stop = () => { clearInterval(timer); timer = 0; $('play').textContent = now >= 540 ? 'Play again' : 'Play the night'; };
-$('play').onclick = () => { if (timer) { stop(); return draw(); } if (now >= 540) { now = 0; answer = null; } hold = 0; $('play').textContent = 'Pause'; if (!wide || bay.pilot.getBoundingClientRect().bottom > innerHeight) document.querySelector('.bar').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); timer = setInterval(tick, 60); draw(); };
+const toFactory = () => $(wide ? 'factory' : 'time').closest(wide ? 'section' : '.bar').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+$('begin').onclick = () => timer ? toFactory() : $('play').click();
+$('play').onclick = () => { if (timer) { stop(); return draw(); } if (now >= 540) { now = 0; answer = null; } hold = 0; $('play').textContent = 'Pause'; toFactory(); timer = setInterval(tick, 60); draw(); };
 // quick through the quiet hours, with a stop to read whenever something is said
 function tick() {
-  if (box.open) return; if (hold > 0) return hold--; const next = E.find(e => e[0] > now)[0]; now = Math.min(next, now + (next - now > 40 ? 5 : 2)); if (now >= 540) stop(); draw();
+  if (!onScreen || document.querySelector('dialog[open]')) return; if (hold > 0) return hold--; const next = E.find(e => e[0] > now)[0]; now = Math.min(next, now + (next - now > 40 ? 5 : 2)); if (now >= 540) stop(); draw();
   if (now === next) hold = E.some(e => e[0] === now && e[4]) ? 26 : 8;
 }
 for (const b of $('ask').children) b.onclick = () => { answer = b.dataset.a === 'yes' ? 'yes, restock it' : 'no, leave the stock'; draw(); $('play').focus({ preventScroll: true }); };

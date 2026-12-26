@@ -3,64 +3,68 @@
 <title>An AI factory that codes overnight</title><meta name="description" content="Watch AI agents work together for one simulated night: a boss agent plans, worker agents build side by side, a script tests, a second AI reviews and only the boss can merge. Then learn which model to put behind each agent and set up your own.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312183f'/><circle cx='25' cy='7' r='3.5' fill='%23fdf3d3'/><path d='M3 30V16l8-6v6l8-6v6h10v14z' fill='%233a3f7c'/><path d='M7 20h5v5H7zM15 20h5v5h-5z' fill='%23ffd76a'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head><body><main>
-<div class="sky" id="sky"><div class="intro"><a class="home" href="https://harshit.saakura.dev/">&larr; Back to portfolio</a><h1>An AI factory that codes overnight</h1>
-<p>One boss agent turns your list into clear tasks. Worker agents build them side by side, a script tests every result, a different AI reviews it, and only the boss can merge. Watch a made-up night, or click any room to look inside.</p><nav><a href="#why">Why it works</a><a href="#agents">Agents and models</a><a class="go" href="#build">Build your own</a></nav></div>
+<div class="sky" id="sky">
+<header class="hero view" id="top"><div class="topline"><a class="home" href="https://harshit.saakura.dev/">&larr; Back to portfolio</a><nav><a href="#why">Why it works</a><a href="#agents">Agents and models</a><a href="#build">Build your own</a></nav></div>
+<div class="moon"></div>
+<div class="intro"><h1>An AI factory that codes overnight</h1><p>One AI plans, others build, and nothing ships until two judges agree.</p><button id="begin">Play the night</button></div></header>
+<section class="plant view" id="factory" aria-label="The factory">
 <div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button>
 <div class="now"><p id="now" aria-live="polite"></p><span id="ask" hidden><button data-a="yes">Yes, restock it</button><button data-a="no">No, leave the stock</button></span></div></div>
-
 <div class="board" id="board">
 <div class="wall top"></div><div class="wall low"></div><svg id="belts" aria-hidden="true"></svg>
-<section class="you" data-s="owner"><div class="moon"></div><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2><button>You</button></h2><p id="you"></p><div class="slot"></div></div></section>
-<section class="bay boss" data-s="boss"><div><h2><button>Superboss</button></h2><p>The orchestrator agent</p><p class="says" id="boss"></p></div><div class="monitors" aria-hidden="true"><div class="wallscreens" id="screens"></div><p>One screen per task</p></div><div class="slot"></div></section>
-<section class="bay app" data-s="done"><h2><button>The app</button></h2><p>Merged work</p><div class="slot"></div></section>
-<section class="bay queue" data-s="queue"><h2><button>Queue</button></h2><p>Tasks ready to start</p><div class="slot"></div></section>
+<section class="you" data-s="owner"><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2><button>You</button></h2><p id="you"></p><div class="slot"></div></div></section>
+<section class="bay boss" data-s="boss"><div><h2><button>Superboss</button></h2><p class="says" id="boss"></p></div><div class="monitors" aria-hidden="true"><div class="wallscreens" id="screens"></div></div><div class="slot"></div></section>
+<section class="bay app" data-s="done"><h2><button>The app</button></h2><div class="slot"></div></section>
+<section class="bay queue" data-s="queue"><h2><button>Queue</button></h2><div class="slot"></div></section>
 <div class="floor" id="floor"></div>
-<section class="bay gate" data-s="check"><h2><button>Verifier</button></h2><p>A script, no AI</p><div class="pic" data-art="verifier"></div><div class="slot"></div><ul class="checks"></ul></section>
-<section class="bay gate" data-s="review"><h2><button>Reviewer</button></h2><p>A different AI model</p><div class="pic" data-art="reviewer"></div><div class="slot"></div><ul class="checks"></ul></section>
+<section class="bay gate" data-s="check"><h2><button>Verifier</button></h2><div class="pic" data-art="verifier"></div><div class="slot"></div><ul class="checks"></ul></section>
+<section class="bay gate" data-s="review"><h2><button>Reviewer</button></h2><div class="pic" data-art="reviewer"></div><div class="slot"></div><ul class="checks"></ul></section>
 <section class="bay pilot" data-s="pilot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="hand" d="M20 20V9"/></svg><h2><button>Autopilot</button></h2><p id="pilot"></p></section>
-</div></div>
-<div class="below"><section><h2>The night in one picture</h2><p class="kinds" id="kinds"></p><div id="night"></div></section>
-<section><h2>The rules</h2><ul class="rules">
-<li><span class="pic on" data-art="queue"></span>Every task says what "done" means</li>
-<li><span class="pic on" data-art="worker"></span>Workers never judge their own work</li>
-<li><span class="pic on" data-art="reviewer"></span>Builder and judge are different AIs</li>
-<li><span class="pic on" data-art="last"></span>Failed work gets a fresh start, with a limit</li>
-<li><span class="pic on" data-art="app"></span>Only the boss can merge</li>
-<li><span class="pic on" data-art="you"></span>No extra AI is bought without your yes</li></ul></section></div>
-<section class="why" id="why"><h2>Why a factory beats one long chat</h2>
+</div>
+</section></div>
+
+<section class="view" id="picture"><h2>One night, eight tasks</h2><p class="kinds" id="kinds"></p><div id="night"></div></section>
+
+<section class="view" id="why"><h2>Why not one long chat?</h2>
 <div class="duels">
 <div><h3>Memory</h3><div class="chat"><div class="scene fade"><i></i><i></i><i></i><i></i><i></i></div><p>Forgets details after hours</p></div><div class="fact"><div class="scene sheets"><i></i><i></i><i></i></div><p>Every try gets the whole task again</p></div></div>
 <div><h3>Honesty</h3><div class="chat"><div class="scene on"><span data-art="worker"></span><q>Done!</q></div><p>Grades its own work, too kindly</p></div><div class="fact"><div class="scene on" data-art="verifier reviewer"></div><p>Two judges have to agree</p></div></div>
 <div><h3>Speed</h3><div class="chat"><div class="scene on" data-art="worker"></div><p>One thing at a time</p></div><div class="fact"><div class="scene on" data-art="worker worker worker worker"></div><p>Many workers, side by side</p></div></div>
 <div><h3>Nights</h3><div class="chat"><div class="scene shift"><i></i><b>Crash</b></div><p>Stops until you are back</p></div><div class="fact"><div class="scene shift"><i></i><b>Crash</b><i></i></div><p>A timer picks the work up again</p></div></div>
 </div>
-<p class="proof">I ran this around the clock on a web app of my own: about 100 tasks finished, most merged with a score of 4 or 5 out of 5. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/LESSONS.md">Read the 18 lessons</a>.</p>
 </section>
 
-<section class="who" id="agents"><h2>Which model goes behind which agent</h2>
-<p class="lead">Pay for judgement. Save on the typing. Click a machine to see it work.</p>
-<ol class="run" id="floors"></ol>
-<p class="models">The small labels are what I use. Models change every few months, the floors do not: <code>agent models</code> lists the names your plan has today.</p>
-</section>
+<section class="view proof" id="proof"><p>I ran this around the clock on an app of my own. About 100 tasks finished, most with a score of 4 or 5 out of 5.</p><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/LESSONS.md">Read the 18 lessons</a></section>
 
-<section class="steps" id="start"><h2>Start tonight, grow when it works</h2>
-<p class="lead">Three steps. Move on when you trust the one before.</p>
-<ol>
-<li><div class="scene on" data-art="worker"></div><h3>One long session</h3><p>A list of tasks, one agent and a loop, on a machine that stays on.</p>
-<pre><code>tmux new -s night
-claude</code></pre>
-<pre><code>/loop Take the next task from docs/TRACKER.md. Finish it, run the tests, commit, then update "Resume here" in that file. Never deploy. If you need me, write the question down and take the next task.</code></pre><p class="note">After a restart it reads "Resume here" and carries on. Loops expire after some days.</p></li>
-<li><div class="scene on" data-art="worker verifier reviewer"></div><h3>One worker, two judges</h3><p>Install the kit and send one small task through by hand.</p>
-<pre><code>bash factory/run-task.sh T1-my-task auto</code></pre><p class="note">Poor result? The task was usually too vague.</p></li>
-<li><div class="scene on" data-art="boss worker worker verifier reviewer autopilot"></div><h3>The whole factory</h3><p>Turn on the timer, fill the queue, go to bed.</p>
-<pre><code>bash ~/ai-factory/install.sh . --timer
+<section class="view" id="agents"><h2>Pay for judgement, save on typing</h2>
+<ol class="run" id="floors"></ol></section>
+
+<section class="view" id="start"><h2>Start tonight, grow when it works</h2>
+<div class="bigs">
+<button class="big" data-open="step1"><span class="scene on" data-art="worker"></span><b>One long session</b><span>A task list, one agent, one loop</span><em>Show me how</em></button>
+<button class="big" data-open="step2"><span class="scene on" data-art="worker verifier reviewer"></span><b>One worker, two judges</b><span>Send one small task through</span><em>Show me how</em></button>
+<button class="big" data-open="step3"><span class="scene on" data-art="boss worker worker worker"></span><b>The whole factory</b><span>Fill the queue and go to bed</span><em>Show me how</em></button>
+</div>
+<button class="link" data-open="lesson">What does a good task look like?</button></section>
+
+<section class="build" id="build"><div class="view"><h2>Build your own factory</h2>
+<label class="count">Workers at once <output id="b-n">2</output><input type="range" id="b-runs" min="1" max="8" value="2"></label>
+<div class="mine run" id="b-mine" aria-hidden="true"></div>
+<div class="get"><button data-open="setup">Get my setup</button><p id="b-mem" aria-live="polite"></p></div></div></section>
+
+<section class="dawn" id="contact"><div class="view"><h2>Rather have it built for you?</h2><p>I set up AI agents and automation for teams.</p><a class="go" href="https://harshit.saakura.dev">See my work</a></div></section>
+</main>
+<nav id="rail" aria-label="Screens"></nav>
+<dialog id="box" class="run"><button class="shut">Close</button><div id="inside"></div></dialog>
+<dialog id="step1" class="run" aria-label="One long session"><button class="shut">Close</button><h2>One long session</h2><p class="job">Start this on a machine that stays on.</p><pre><code>tmux new -s night
+claude</code></pre><p class="then">Then paste this into Claude Code:</p><pre><code>/loop Take the next task from docs/TRACKER.md. Finish it, run the tests, commit, then update "Resume here" in that file. Never deploy. If you need me, write the question down and take the next task.</code></pre><p class="note">After a restart it reads "Resume here" and carries on. Loops expire after some days.</p></dialog>
+<dialog id="step2" class="run" aria-label="One worker, two judges"><button class="shut">Close</button><h2>One worker, two judges</h2><p class="job">Install the kit first, then send one small task through by hand.</p><pre><code>bash factory/run-task.sh T1-my-task auto</code></pre><p class="note">Poor result? The task was usually too vague.</p></dialog>
+<dialog id="step3" class="run" aria-label="The whole factory"><button class="shut">Close</button><h2>The whole factory</h2><p class="job">Turn on the timer, fill the queue, go to bed.</p><pre><code>bash ~/ai-factory/install.sh . --timer
 factory/queue.sh add "T2-my-task auto 90"
-bash factory/autopilot.sh status</code></pre><p class="note">Stops everything, any time: <code>touch ~/.config/factory-autopilot/off</code></p></li>
-</ol>
-<div class="task-lesson"><div><h3>The skill that matters: a clear task</h3><p class="vague"><small>Too vague</small>"Make the invoice numbers better."</p><ul><li><b>25</b> minutes of work, about</li><li><b>6</b> points to check, at most</li><li><b>0</b> facts left out: a worker fills gaps with inventions</li></ul></div>
-<pre><code>Goal: every invoice gets a number like INV-2026-00042
+bash factory/autopilot.sh status</code></pre><p class="note">This stops everything, any time: <code>touch ~/.config/factory-autopilot/off</code></p></dialog>
+<dialog id="lesson" class="run" aria-label="A good task is a clear task"><button class="shut">Close</button><h2>A good task is a clear task</h2><p class="job">Small enough for 25 minutes, with at most six points to check.</p><p class="vague"><small>Too vague</small>"Make the invoice numbers better."</p><p class="then">Clear:</p><pre><code>Goal: every invoice gets a number like INV-2026-00042
 Done when:
   1. formatInvoiceNumber(2026, 42) returns INV-2026-00042
   2. A negative number or a year before 2000 is refused
@@ -68,27 +72,18 @@ Done when:
   4. The invoice email uses it
 Allowed to change: invoice-number.ts, its test, email-templates.ts
 Must not touch: everything else
-Facts: numbers start again at 1 every year</code></pre></div>
-</section>
-
-<section class="build" id="build"><div class="inner"><h2>Build your own factory</h2>
-<p class="lead">Choose, copy, paste. You need a Linux machine, Claude Code and the Cursor CLI. The kit is free and open source.</p>
+Facts: numbers start again at 1 every year</code></pre></dialog>
+<dialog id="setup" class="run" aria-label="Your setup"><button class="shut">Close</button><h2>Your setup</h2><p class="job">You need a Linux machine, Claude Code and the Cursor CLI. The kit is free.</p>
 <form id="plan">
-<label>Your project folder<input id="b-root" value="~/my-app" spellcheck="false" autocomplete="off"></label>
-<label>Workers at once <output id="b-n">2</output><input type="range" id="b-runs" min="1" max="8" value="2"></label>
+<label>Project folder<input id="b-root" value="~/my-app" spellcheck="false" autocomplete="off"></label>
 <label>Worker model<input id="b-worker" value="auto" spellcheck="false" autocomplete="off"></label>
 <label>Last try model<input id="b-last" value="claude-sonnet-5-5-high" spellcheck="false" autocomplete="off"></label>
 <label>Reviewer model<input id="b-review" value="gpt-5.3-codex-high" spellcheck="false" autocomplete="off"></label>
-</form>
-<div class="mine run" id="b-mine" aria-hidden="true"></div>
-<p id="b-advice" aria-live="polite"></p>
-<div class="out">
-<div><h3>1. Get the kit</h3><pre><code id="b-get"></code></pre></div>
-<div><h3>2. Paste this into Claude Code, opened in your project</h3><pre><code id="b-prompt"></code></pre></div>
-<div><h3>3. Your settings, in factory/factory.env</h3><pre><code id="b-env"></code></pre></div>
-</div>
-<div class="safe"><div><h3>Before you press go</h3><p>The agents may run commands and change code. Give them a machine and a project where that is fine, test data only, and no production passwords.</p></div><div><h3>Keep the bill under control</h3><p>Several agents use far more AI than one chat. Run on plans with a fixed price, leave pay-as-you-go off, and give the factory work that is worth it.</p></div><div><h3>Rather have it built for you?</h3><p>I set up AI agents and automation for teams. <a href="https://harshit.saakura.dev">See my work and get in touch</a>.</p></div></div>
-</div></section>
-</main><dialog id="box" class="run"><button id="shut">Close</button><div id="inside"></div></dialog><footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
-<script src="factory.js?v=3"></script><script src="parts.js?v=3"></script><script src="build.js?v=3"></script>
+</form><p id="b-advice" aria-live="polite"></p>
+<h3>1. Get the kit</h3><pre><code id="b-get"></code></pre>
+<h3>2. Paste this into Claude Code</h3><pre><code id="b-prompt"></code></pre>
+<h3>3. Your settings, in factory/factory.env</h3><pre><code id="b-env"></code></pre>
+<p class="note"><b>Before you press go:</b> the agents run commands and change code. Use test data and no production passwords. Several agents use far more AI than one chat, so choose a plan with a fixed price.</p></dialog>
+<footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
+<script src="factory.js?v=4"></script><script src="parts.js?v=4"></script><script src="build.js?v=4"></script>
 </body></html>

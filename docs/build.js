@@ -9,14 +9,14 @@
     const group = (part, title, line, times = 1) => `<div class="on" style="flex-grow:${1 + (times - 1) * .45}"><span class="pic">${ART[part].repeat(times)}</span><b>${title}</b><small>${line}</small></div>`;
     g('b-mine').innerHTML = group('boss', 'Superboss', 'opus') + group('worker', n > 1 ? n + ' workers' : '1 worker', worker, n) + group('verifier', 'Verifier', 'no AI') + group('reviewer', 'Reviewer', review) + group('last', 'Last try', last) + group('autopilot', 'Autopilot', 'no AI');
     const same = maker(review) && [worker, last].some(m => maker(m) === maker(review));
-    g('b-advice').textContent = `Plan for about ${gb} GB of memory.` + (n > 3 ? ' That is a big first night: start with one or two workers and add more once you trust the results.' : ' A good size to start with.')
-      + (same ? ` Your reviewer and a builder are both ${maker(review)} models. Pick a reviewer from another maker, so they do not miss the same mistakes.` : '') + (review === 'auto' ? ' Give the reviewer a named, strong model: it is your last check before the boss.' : '');
+    g('b-mem').textContent = `Needs about ${gb} GB of memory` + (n > 3 ? ', and a few calm nights with fewer workers first' : '');
+    g('b-advice').textContent = (same ? `Your reviewer and a builder are both ${maker(review)} models. Pick a reviewer from another maker, so they do not miss the same mistakes. ` : '') + (review === 'auto' ? 'Give the reviewer a named, strong model: it is your last check before the boss.' : '');
     g('b-get').textContent = `git clone https://github.com/harshitrajchaurasia/overnight-coding-team ~/ai-factory\nbash ~/ai-factory/install.sh ${root}\ncd ${root} && claude`;
     g('b-prompt').textContent = `Read ~/ai-factory/START-HERE-PROMPT.md and do its steps with me for this project. The kit path is ~/ai-factory and install.sh has already run. I want ${n} worker${n > 1 ? 's' : ''} at once, "${worker}" as the worker model, "${last}" for the last try and "${review}" as the reviewer. Ask me your questions in one go, prove every step works before the next one, and never spend money without my OK.`;
     g('b-env').textContent = `PROJECT_NAME=${name}\nFACTORY_RUNS=${n}      # workers at once\nFACTORY_SLOTS=${slots}     # private copies of the app\nWORKER_MODEL_DEFAULT=${worker}\nESCALATE_MODEL=${last}\nCRITIC_MODEL=${review}\nAUDIT_MODEL=auto`;
   };
-  g('plan').oninput = plan; g('plan').onsubmit = e => e.preventDefault(); plan();
-  for (const pre of document.querySelectorAll('.steps pre, .build pre')) {
+  g('plan').oninput = g('b-runs').oninput = plan; g('plan').onsubmit = e => e.preventDefault(); plan();
+  for (const pre of document.querySelectorAll('dialog pre')) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy'; pre.before(b);
     b.onclick = async () => { try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(pre); b.textContent = 'Selected, press Ctrl+C'; } setTimeout(() => b.textContent = 'Copy', 2000); };
   }

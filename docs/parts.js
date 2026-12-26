@@ -31,16 +31,15 @@ const paper = ([a, b], c = '') => `<span class="paper-card ${c}"><b>${a}</b><sma
 const flow = p => `<span class="flow">${paper(PARTS[p].in)}${lane('')}<span class="machine on">${ART[p]}</span>${lane('out' + (PARTS[p].bad ? ' bad' : ''))}${paper(PARTS[p].out, PARTS[p].bad ? 'bad' : 'good')}</span>`;
 
 // ---- the agents, one floor for each size of model
-const FLOORS = [[3, 'Strongest model', 'For judgement, such as Claude Opus', ['boss']], [2, 'Strong model', 'For the second opinion and the hard cases', ['reviewer', 'last']],
-  [1, 'Affordable model', "For the typing, such as Cursor's auto or Claude Sonnet", ['worker', 'inspector']], [0, 'No AI at all', 'A script decides, for free', ['verifier', 'guard', 'autopilot']]];
+const FLOORS = [[3, 'Strongest model', 'Claude Opus', ['boss']], [2, 'Strong model', 'For second opinions', ['reviewer', 'last']], [1, 'Affordable model', 'Claude Sonnet or Cursor auto', ['worker', 'inspector']], [0, 'No AI', 'Just scripts', ['verifier', 'guard', 'autopilot']]];
 const BULB = '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1a10 10 0 0 0-6 18v4h12v-4A10 10 0 0 0 12 1zM7 25h10v3H7zM9 29h6v2H9z"/></svg>';
 $('floors').innerHTML = FLOORS.map(([n, title, line, rooms]) => `<li class="level l${n}"><div class="tier"><span class="bulbs" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= n ? ' class="lit"' : ''}>${BULB}</i>`).join('')}</span><h3>${title}</h3><p>${line}</p></div>` +
-  rooms.map(p => `<button class="room on" data-part="${p}">${rooms.length > 1 ? `<span class="pic">${ART[p]}</span>` : ''}<span class="what"><b>${PARTS[p].name}</b><span>${PARTS[p].job}</span><code>${PARTS[p].mine}</code></span>${rooms.length > 1 ? '' : flow(p)}</button>`).join('') + '</li>').join('');
+  rooms.map(p => `<button class="room on" data-part="${p}"><span class="pic">${ART[p]}</span><b>${PARTS[p].name}</b></button>`).join('') + '</li>').join('');
 for (const e of document.querySelectorAll('[data-art]')) e.innerHTML = e.dataset.art.split(' ').map(a => ART[a]).join('');
 
 // ---- the window
 const box = $('box'), inside = $('inside');
-function look(html, name) { const was = box.open; inside.innerHTML = html; box.setAttribute('aria-label', name); if (was) (inside.querySelector('.go') || $('shut')).focus(); else box.showModal(); box.scrollTop = 0; }
+function look(html, name) { const was = box.open; inside.innerHTML = html; box.setAttribute('aria-label', name); if (was) (inside.querySelector('.go') || box.querySelector('.shut')).focus(); else box.showModal(); box.scrollTop = 0; }
 function openPart(p) {
   const o = PARTS[p], keys = Object.keys(PARTS), i = keys.indexOf(p), step = (j, t, c) => keys[j] ? `<button class="step ${c}" data-part="${keys[j]}"><small>${t}</small>${PARTS[keys[j]].name}</button>` : '<span></span>';
   look(`<h2>${o.name}</h2><p class="job">${o.job}</p>${flow(p)}<div class="facts"><div><h3>Model behind it</h3><p><b>${o.model}</b></p>${o.mine ? `<p>In my factory: <code>${o.mine}</code></p>` : ''}</div><div><h3>Why</h3><p>${o.why}</p>${o.link ? `<p><a href="${REPO + o.link[1]}">${o.link[0]}</a></p>` : ''}</div></div><div class="steps-nav">${step(i - 1, 'Before', '')}${step(i + 1, 'Next', 'go')}</div>`, o.name);
@@ -56,17 +55,26 @@ function openTask(k) {
     `<li><button data-m="${t.m}" class="${t.bad ? 'bad' : t.s === 'done' ? 'good' : t.s === 'owner' ? 'ask' : ''}${i > here ? ' later' : ''}${i === here ? ' here' : ''}"${i === here ? ' aria-current="step"' : ''}><span class="pic on">${ART[t.art]}</span><time>${clock(t.m)}</time><b>${NAMES[t.s]}</b><small>${t.note}</small></button></li>`).join('') + '</ol>', TASKS[k][0]);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-part], [data-m], [data-k], .board [data-s]'); if (!b) return;
-  if (b.dataset.m) { now = +b.dataset.m; hold = 0; box.close(); if (!timer) stop(); draw(); document.querySelector('.bar').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
+  const b = e.target.closest('.shut, [data-open], [data-part], [data-m], [data-k], .board [data-s]'); if (e.target.matches('dialog')) e.target.close(); if (!b) return;
+  if (b.matches('.shut')) b.closest('dialog').close(); else if (b.dataset.open) $(b.dataset.open).showModal(); else
+  if (b.dataset.m) { now = +b.dataset.m; hold = 0; box.close(); if (!timer) stop(); draw(); toFactory(); }
   else if (b.dataset.k) { picked = b.dataset.k; draw(); openTask(picked); }
   else openPart(b.dataset.part || roomPart(b.dataset.s));
 });
-$('shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
 
 // ---- the whole night in one picture: a row for each task
 const pct = m => m / 5.4 + '%', KIND = { back: 'Sent back', done: 'Merged', ask: 'Waits for you', '': 'In progress' };
 $('night').innerHTML = Object.keys(TASKS).filter(k => !'si'.includes(k)).map(k => { const L = E.filter(e => e[1] === k);
-  return `<button class="row" data-k="${k}"><span>${TASKS[k][0]}</span><span class="track">${L.map((e, i) => { const end = L[i + 1]?.[0] ?? 540, c = e[5] ? 'back' : e[2] === 'done' ? 'done' : e[2] === 'owner' ? 'ask' : ''; return `<i class="${c}" style="left:${pct(e[0])};width:calc(${pct(end - e[0])} - 2px)" title="${clock(e[0])} to ${clock(end)}, ${NAMES[e[2]]}: ${e[3]}"></i>`; }).join('')}</span></button>`; }).join('') +
-  `<div class="hours" aria-hidden="true">${[0, 120, 240, 360, 480].map(m => `<span style="left:${pct(m)}">${clock(m)}</span>`).join('')}</div><div class="over" aria-hidden="true"><div class="pause" style="left:${pct(DARK[0])};width:${pct(DARK[1] - DARK[0])}"><span>Usage limit</span></div><div class="veil" id="veil"></div></div>`;
+  const bars = []; L.forEach((e, i) => { const end = L[i + 1]?.[0] ?? 540, c = e[5] ? 'back' : e[2] === 'done' ? 'done' : e[2] === 'owner' ? 'ask' : '', last = bars.at(-1); if (last?.c === c) last.end = end; else bars.push({ c, from: e[0], end }); });
+  return `<button class="row" data-k="${k}"><span>${TASKS[k][0]}</span><span class="track">${bars.map(b => `<i class="${b.c}" style="left:${pct(b.from)};width:calc(${pct(b.end - b.from)} - 3px)" title="${KIND[b.c]}, ${clock(b.from)} to ${clock(b.end)}"></i>`).join('')}</span></button>`; }).join('') +
+  `<div class="hours" aria-hidden="true">${[0, 120, 240, 360, 480].map(m => `<span style="left:${pct(m)}">${clock(m)}</span>`).join('')}</div><div class="over" aria-hidden="true"><div class="pause" style="left:${pct(DARK[0])};width:${pct(DARK[1] - DARK[0])}"><span>Usage limit</span></div></div>`;
 $('kinds').innerHTML = ['', 'back', 'ask', 'done'].map(c => `<span><i class="${c}"></i>${KIND[c]}</span>`).join('');
-draw(); window.ready = true;
+draw();
+
+// ---- one screen, one idea: a lit window shows where you are, and whatever is out of sight rests
+const views = [...document.querySelectorAll('main .view')];
+$('rail').innerHTML = views.map(v => { const t = v.querySelector('h1, h2')?.textContent; return `<a href="#${v.id || v.parentNode.id}" title="${{ factory: 'The factory', proof: 'Does it work?' }[v.id] || t}"></a>`; }).join('');
+for (const a of $('rail').children) a.setAttribute('aria-label', a.title);
+const here = new IntersectionObserver(L => L.forEach(e => $('rail').children[views.indexOf(e.target)].classList.toggle('here', e.isIntersecting)), { rootMargin: '-50% 0px -49.9% 0px' }); views.forEach(v => here.observe(v));
+const rest = new IntersectionObserver(L => L.forEach(e => { e.target.classList.toggle('asleep', !e.isIntersecting); if (e.target.id === 'factory') onScreen = e.isIntersecting; })); views.forEach(v => rest.observe(v));
+window.ready = true;
