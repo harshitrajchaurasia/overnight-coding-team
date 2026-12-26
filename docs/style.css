@@ -20,7 +20,8 @@ button, input { font: inherit; } button { cursor: pointer; } a { color: var(--la
 
 .hero { position: relative; grid-template-rows: auto 1fr; align-content: stretch; min-height: 84vh; min-height: 84svh; padding-block: 1.4rem 2rem; } .topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
 /* the link back to the portfolio is .home: .back means a task that was sent back */
-.home, nav a { color: #fff; text-decoration: none; } .home:hover, nav a:hover, .home:focus-visible, nav a:focus-visible { text-decoration: underline; text-underline-offset: 5px; } nav:not(#rail) { display: flex; gap: 2.2rem; }
+.home { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; } .home a { display: inline-flex; align-items: center; gap: .5em; } .home svg { width: 1em; height: 1em; flex: none; }
+.home a, nav a { color: #fff; text-decoration: none; } .home a:hover, nav a:hover, .home a:focus-visible, nav a:focus-visible { text-decoration: underline; text-underline-offset: 5px; } nav:not(#rail) { display: flex; gap: 2.2rem; }
 .intro { align-self: center; } h1 { max-width: 11em; font-size: clamp(2.9rem, 7vw, 6rem); font-weight: 600; line-height: .98; letter-spacing: -.03em; text-wrap: balance; } .intro p { max-width: 26rem; margin: 1.6rem 0 2.2rem; font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
 .moon { position: absolute; right: 11%; top: 24%; width: clamp(7rem, 15vw, 13rem); aspect-ratio: 1; border-radius: 50%; background: #fdf3d3; opacity: var(--mo, 1); }
 #begin, .get button, .go { justify-self: start; padding: .8rem 2rem; border: 0; border-radius: 3px; background: var(--lamp); color: var(--wall); font-size: 1.3rem; font-weight: 600; text-decoration: none; } #begin:hover, .go:hover { background: #fff; }
