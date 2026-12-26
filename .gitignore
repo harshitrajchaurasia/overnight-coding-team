@@ -3,3 +3,17 @@ factory/factory.env
 secrets/
 .factory/
 factory/queue.txt
+
+# private notes, chats and keys: never publish
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/
+/_local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jsonl
+*.log
+*.bundle

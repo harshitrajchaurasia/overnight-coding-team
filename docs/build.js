@@ -6,6 +6,8 @@
     const n = +g('b-runs').value, root = clean(g('b-root').value, '~/my-app'), worker = clean(g('b-worker').value, 'auto'), last = clean(g('b-last').value, 'auto'), review = clean(g('b-review').value, 'auto');
     const slots = Math.min(n, 6), gb = Math.ceil(slots * 1.5 + 3), name = root.replace(/\/+$/, '').split('/').pop().replace(/[^\w-]/g, '') || 'my-app';
     g('b-n').textContent = n;
+    const group = (part, title, line, times = 1) => `<div class="on" style="flex-grow:${1 + (times - 1) * .45}"><span class="pic">${ART[part].repeat(times)}</span><b>${title}</b><small>${line}</small></div>`;
+    g('b-mine').innerHTML = group('boss', 'Superboss', 'opus') + group('worker', n > 1 ? n + ' workers' : '1 worker', worker, n) + group('verifier', 'Verifier', 'no AI') + group('reviewer', 'Reviewer', review) + group('last', 'Last try', last) + group('autopilot', 'Autopilot', 'no AI');
     const same = maker(review) && [worker, last].some(m => maker(m) === maker(review));
     g('b-advice').textContent = `Plan for about ${gb} GB of memory.` + (n > 3 ? ' That is a big first night: start with one or two workers and add more once you trust the results.' : ' A good size to start with.')
       + (same ? ` Your reviewer and a builder are both ${maker(review)} models. Pick a reviewer from another maker, so they do not miss the same mistakes.` : '') + (review === 'auto' ? ' Give the reviewer a named, strong model: it is your last check before the boss.' : '');
