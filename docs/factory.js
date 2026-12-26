@@ -67,7 +67,16 @@ const SKY = [[0, '#2b2a5e', '#d9776b'], [80, '#12183f', '#4a3f7d'], [300, '#0b10
 function sky() {
   let i = 1; while (SKY[i][0] < now) i++; const [m0, a, b] = SKY[i - 1], [m1, c, d] = SKY[i], p = 100 * (now - m0) / (m1 - m0), s = $('sky').style;
   s.setProperty('--sky1', `color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2', `color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mo', Math.min(1, (540 - now) / 120));
+  s.setProperty('--mo', Math.min(1, (540 - now) / 120)); s.setProperty('--so', Math.max(0, Math.min(1, (now - 436) / 24))); $('sunny').hidden = now <= 436; orbit();
+}
+// The moon and the sun hang in the first screen and dive down here with the scroll (style.css, "set"). This says where to:
+// the moon starts above the house, crosses the roof and sets behind it, then the sun comes out from behind the building
+let G;
+function orbit() {
+  if (!G) return; const ease = p => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p), m = Math.min(1, now / 436), q = ease((now - 436) / 90);
+  const put = (e, x, y) => { e.style.setProperty('--dx', x - G.x + 'px'); e.style.setProperty('--dy', y - G.y + 'px'); e.style.setProperty('--ds', G.d / G.size); };
+  put($('moon'), G.from + (G.to - G.from) * ease(m), G.top + ease((m - .8) / .2) * G.d * 1.6);
+  put($('sunny'), G.up + (G.sun - G.up) * q, G.top + (1 - q) * G.low);
 }
 const text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 function draw() {
@@ -110,7 +119,11 @@ let R = {}, wide;
 function lay() {
   const o = $('board').getBoundingClientRect(); wide = !matchMedia('(max-width: 1270px)').matches;
   for (const s in bay) { const r = bay[s].getBoundingClientRect(); R[s] = { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; }
-  $('belts').replaceChildren(); if (!wide) return;
+  const e = $('moon'), b = $('board'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize), you = R.owner, w = you.r - you.l, X = b.offsetLeft, Y = b.offsetTop;
+  const d = wide ? Math.min(5.8 * rem, Y - $('factory').offsetTop + you.t + .7 * rem) : 3.5 * rem, spot = X + you.l + w * (wide ? .64 : .8);  // offsets, not rectangles: those move with the scroll
+  G = { size: e.offsetWidth, x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetHeight / 2, d, top: Y + you.t + (wide ? 1.1 : 2.1) * rem - d / 2, sun: spot + (wide ? w * .11 : 0),
+    from: wide ? spot : X + you.l + w * .6, to: X + (wide ? b.offsetWidth - d : you.l + w * .88), up: wide ? X + R.boss.l + d * .6 : spot, low: wide ? 4.4 * rem : you.b - you.t + d };
+  orbit(); $('belts').replaceChildren(); if (!wide) return;
   R.cy = (R.w1.b + R.w3.t) / 2; R.gy = (R.boss.b + R.queue.t) / 2; R.by = (R.queue.b + R.pilot.t) / 2; R.gx = (R.queue.r + R.w1.l) / 2;
   const { gx, gy, by, cy, w1, w2, w3, check, review } = R;
   const P = [['queue', 'check'], ['check', 'review'], ['review', 'boss'], ['boss', 'done'], ['boss', 'queue']].map(([a, b]) => [road(a, b), '']);
@@ -148,4 +161,4 @@ function tick() {
 }
 for (const b of $('ask').children) b.onclick = () => { answer = b.dataset.a === 'yes' ? 'yes, restock it' : 'no, leave the stock'; draw(); $('play').focus({ preventScroll: true }); };
 $('time').oninput = e => { now = +e.target.value; hold = 0; if (now < 540) answer = null; draw(); if (!timer) stop(); }; $('end').onclick = () => { now = 540; stop(); draw(); };
-new ResizeObserver(lay).observe($('board')); document.fonts.ready.then(lay);
+const eye = new ResizeObserver(lay); eye.observe($('board')); eye.observe($('top')); document.fonts.ready.then(lay);
