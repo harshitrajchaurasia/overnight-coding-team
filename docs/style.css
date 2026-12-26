@@ -68,6 +68,7 @@ footer { padding: 0 var(--side) 2.2rem; color: var(--soft); }
   .who dl { grid-template-columns: 1fr 1fr; } .gate { min-height: 15.5rem; } }
 @media (max-width: 760px) { .below { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } }
 @media (max-width: 620px) {
-  #clock { min-width: 4.2rem; font-size: 1.7rem; } .bar { gap: .3rem .7rem; } .bar button { padding: .35rem .6rem; font-size: 1rem; } #play { min-width: 7rem; } .bar input { order: 1; flex-basis: 100%; } .now { order: 2; min-height: 4.6rem; align-items: start; } .now p { font-size: 1.03rem; }
+  #clock { min-width: 3.8rem; font-size: 1.55rem; } .bar { gap: .3rem .55rem; } .bar button { padding: .35rem .5rem; font-size: 1rem; white-space: nowrap; } #play { min-width: 6.6rem; } .bar input { order: 1; flex-basis: 100%; } .now { order: 2; min-height: 4.6rem; align-items: start; } .now p { font-size: 1.03rem; }
   .worker { grid-template-columns: minmax(0, 1fr); padding: .4rem .5rem; } .arm { position: absolute; right: .2rem; top: .1rem; width: 2.7rem; } .worker .slot { min-height: 2.6rem; margin-top: 1.1rem; } .boss { grid-template-columns: minmax(0, 1fr) 7.5rem; } .wallscreens i { height: 1.3rem; } .who dl { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .checks { font-size: .88rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 380px) { #clock { min-width: 3.3rem; font-size: 1.35rem; } .bar button { padding: .35rem .4rem; font-size: .95rem; } #play { min-width: 6.1rem; } }

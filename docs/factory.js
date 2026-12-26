@@ -61,7 +61,7 @@ const typed = (k, o) => { const [, n, f] = TASKS[k];  // what a worker does righ
   if (o.note === 'Crashed') return 'process ended'; if (o.m === 541) return 'reads your answer'; if (k === 's') return ['reads sign-in', 'tries passwords', 'writes finding'][Math.min(2, Math.floor(o.p * 3))];
   if (k === 'c' && now >= 82 && now < 87) return 'edit refused';
   const L = [o.pass > 1 ? 'reads the report' : 'reads the task', `opens copy 33${o.s[1]}0`, `edits ${f}.ts`, `adds ${f} test`, 'runs its tests', `ticks ${n} of ${n}`]; return L[Math.min(5, Math.floor(o.p * 6))]; };
-const GATE = ['Code style and types', 'All unit tests', 'Tries the page', 'No skipped tests'], READ = ['Reads the task', 'Reads every change', 'Marks each point', 'Gives a verdict'];
+const GATE = ['Code and types', 'All unit tests', 'Tries the page', 'No skipped tests'], READ = ['Reads the task', 'Reads every change', 'Marks each point', 'Gives a verdict'];
 
 // ---- draw
 const SKY = [[0, '#2b2a5e', '#d9776b'], [80, '#12183f', '#4a3f7d'], [300, '#0b102f', '#1f2960'], [430, '#1c2c66', '#8a5f86'], [540, '#2d62a3', '#f3b27a']];
