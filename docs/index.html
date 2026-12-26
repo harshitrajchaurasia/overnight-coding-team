@@ -1,29 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A coding team that works overnight</title><meta name="description" content="Watch one simulated night: AI coding agents build tasks in parallel, a checker proves each one works and a second AI reviews it.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%234338ca'/><path d='M21 19a8 8 0 0 1-9-11 9 9 0 1 0 11 11z' fill='white'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312183f'/><circle cx='24' cy='8' r='4' fill='%23fdf3d3'/><path d='M5 10h15v22H5z' fill='%23262c55'/><path d='M8 13h4v4H8zM14 19h4v4h-4zM8 25h4v4H8z' fill='%23ffd76a'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>
-:root{--c:#4338ca}
-.bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.5rem} #clock{font:800 1.9rem 'Bricolage Grotesque',sans-serif;min-width:5.2rem;font-variant-numeric:tabular-nums}
-input[type=range]{flex:1 1 12rem;accent-color:var(--c)}
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;margin-top:1.2rem} .col{background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:16px;padding:.8rem;min-height:19rem}
-.col h2{font-size:1.05rem} .col p{font-size:.88rem;line-height:1.35;margin:.2rem 0 .7rem}
-.task{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;margin-top:.5rem;font-size:.95rem;line-height:1.3;cursor:pointer;width:100%;text-align:left;font-weight:600;color:var(--ink);display:block}
-.task:hover,.task.on{border-color:var(--c);background:var(--surface);color:var(--ink)} .task small{display:block;font-weight:400;color:var(--ink-2);margin-top:.15rem}.task.back small{color:var(--bad)}
-.below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start} #log{list-style:none;margin:.6rem 0 0;padding:0;height:17rem;overflow:auto} #log li{padding:.4rem 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:.97rem;line-height:1.4}#log b{color:var(--ink);margin-right:.5rem;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.board{grid-template-columns:1fr 1fr}.col{min-height:0}.below{grid-template-columns:minmax(0,1fr)}} @media(max-width:480px){.board{grid-template-columns:1fr}}
-</style></head><body><main class="page">
-<h1>A coding team that works overnight</h1>
-<p class="lead">One AI plans and reviews. Several others build, each in its own private copy of the app. Nobody gets to say "done" about their own work. Below is one simulated night, so you can see how a task moves.</p>
-<div class="bar"><span id="clock">22:00</span><button class="main" id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button></div>
-<div class="board" id="board"></div>
-<div class="below"><section class="panel"><h2>What happened</h2><ul id="log"></ul></section><section class="panel" id="about"></section></div>
+</head><body><main>
+<div class="sky" id="sky"><div class="moon"></div><div class="intro"><h1>A coding team that works overnight</h1>
+<p>One AI plans and reviews. Several others build, each in its own private copy of the app, and nobody gets to say "done" about their own work. Watch one simulated night: every lit window is a task, and finished work reaches the top floor.</p>
+<div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button></div></div>
+<div class="board" id="board"></div></div>
+<div class="below"><section><h2>What happened</h2><ul id="log" tabindex="0" aria-label="What happened, newest first"></ul></section><section id="about"></section></div>
 </main><footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
 <script>
 const $=i=>document.getElementById(i);
-const COLS=[['queue','Waiting','Small, clear tasks'],['build','Building','Up to 4 at once here'],['check','Checking','Tests run again by a script'],['review','Review','A different AI reads it all'],['done','Merged','Read once more, then added']];
+const COLS=[['queue','Waiting','Street level'],['build','Building','Up to 4 at once'],['check','Checking','A script runs the tests'],['review','Review','A different AI reads it all'],['done','Merged','Top floor, work done']];
 const TASKS={a:'Password reset email',b:'Export orders to Excel',c:'Search on the products page',d:'Dark mode',e:'Faster home page',f:'Refund button',g:'Weekly sales report',h:'Fix the date on invoices'};
 // minute after 22:00, task, column, note on the card, line in the log, sent back?
 const E=[[3,'h','build','Copy 1','Four builders start, each with its own copy of the app and its own database.'],[3,'a','build','Copy 2'],[3,'b','build','Copy 3'],[3,'c','build','Copy 4'],
@@ -41,20 +31,30 @@ const E=[[3,'h','build','Copy 1','Four builders start, each with its own copy of
 [431,'e','check','Tests running'],[437,'e','review','Tests pass'],[452,'e','done','Second try','Faster home page is merged.'],[540,null,null,null,'Good morning. Seven tasks are merged and one question is waiting for you.']];
 const clock=m=>String((22+Math.floor(m/60))%24).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
 const node=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
-let now=0,timer,picked;
+let now=0,timer,picked,shown;
+const SKY=[[0,'#2b2a5e','#d9776b'],[80,'#12183f','#4a3f7d'],[300,'#0b102f','#1f2960'],[430,'#1c2c66','#8a5f86'],[540,'#2d62a3','#f3b27a']];
+function sky(){
+  let i=1; while(SKY[i][0]<now) i++; const [m0,a,b]=SKY[i-1],[m1,c,d]=SKY[i], p=100*(now-m0)/(m1-m0), t=now/540, s=$('sky').style;
+  s.setProperty('--sky1',`color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2',`color-mix(in oklab, ${d} ${p}%, ${b})`);
+  s.setProperty('--mx',58+t*34+'%'); s.setProperty('--my',30-Math.sin(t*Math.PI)*25+'%'); s.setProperty('--mo',Math.min(1,(540-now)/120));
+}
 function draw(){
-  const at=Object.fromEntries(Object.keys(TASKS).map(k=>[k,{col:'queue',note:'Ready to start'}])), log=[[0,'Eight tasks are waiting. You close your laptop.']];
+  sky(); $('clock').textContent=clock(now); $('time').value=now; $('time').setAttribute('aria-valuetext',clock(now));
+  const seen=E.filter(e=>e[0]<=now).length+'/'+picked; if(seen===shown) return; shown=seen;  // rebuild only when something changed, so clicks never miss
+  const at=Object.fromEntries(Object.keys(TASKS).map(k=>[k,{col:'queue',note:'Ready to start'}])), log=[[0,'Eight tasks are waiting. You close your laptop.']], held=document.activeElement?.dataset?.k;
   for(const [m,k,col,note,line,back] of E){ if(m>now) break; if(k) at[k]={col,note,back,m}; if(line) log.push([m,line]); }
-  $('board').replaceChildren(...COLS.map(([id,name,sub])=>{const c=node('section',0,'col'); c.append(node('h2',name),node('p',sub));
-    Object.keys(TASKS).filter(k=>at[k].col===id).sort((x,y)=>(at[x].m||0)-(at[y].m||0)).forEach(k=>{const b=node('button',TASKS[k],'task'+(at[k].back?' back':'')+(picked===k?' on':'')); b.type='button'; b.append(node('small',at[k].note)); b.onclick=()=>{picked=picked===k?null:k;draw()}; c.append(b)}); return c;}));
+  $('board').replaceChildren(...COLS.map(([id,name,sub])=>{ const c=node('section',0,'col'), head=node('div'), rooms=node('div',0,'rooms'); head.append(node('h2',name),node('p',sub)); c.append(head,rooms);
+    Object.keys(TASKS).filter(k=>at[k].col===id).sort((x,y)=>(at[x].m||0)-(at[y].m||0)).forEach(k=>{ const b=node('button',TASKS[k],'task'+(at[k].back?' back':'')+(at[k].note==='Paused'?' off':'')+(picked===k?' on':'')); b.type='button'; b.dataset.k=k; b.setAttribute('aria-pressed',picked===k); b.append(node('small',at[k].note)); b.onclick=()=>{picked=picked===k?null:k;draw()}; rooms.append(b); });
+    while(rooms.children.length<8) rooms.append(node('div',0,'room')); return c; }));
+  if(held) document.querySelector('[data-k="'+held+'"]')?.focus({preventScroll:true});
   $('log').replaceChildren(...log.reverse().map(([m,t])=>{const l=node('li');l.append(node('b',clock(m)),t);return l;}));
-  $('clock').textContent=clock(now); $('time').value=now; $('time').setAttribute('aria-valuetext',clock(now)); about(at);
+  about();
 }
 function about(){
-  const box=$('about'); if(picked){ const u=node('ul'); u.id='log2'; E.filter(e=>e[1]===picked&&e[0]<=now).forEach(e=>u.append(node('li',clock(e[0])+'  '+COLS.find(c=>c[0]===e[2])[1]+': '+e[3]))); box.replaceChildren(node('h2',TASKS[picked]),u.children.length?u:node('p','Not started yet.')); return; }
-  if(box.dataset.rules&&box.firstChild.textContent==='The rules') return; const u=node('ul'); u.style.paddingLeft='1.1rem';
+  const box=$('about'); if(picked){ const u=node('ul'); u.id='log2'; E.filter(e=>e[1]===picked&&e[0]<=now).forEach(e=>u.append(node('li',clock(e[0])+'  '+COLS.find(c=>c[0]===e[2])[1]+'. '+e[3]))); box.replaceChildren(node('h2',TASKS[picked]),u.children.length?u:node('p','Not started yet.')); return; }
+ const u=node('ul');
   ['A task says exactly what "done" looks like before anyone starts.','The builder never decides it is finished. A script runs the tests again.','The reviewer is a different AI, because AIs are too kind to their own work.','Failed work restarts in a fresh session with the error, up to a limit.','Builders cannot merge or deploy.','No extra AI usage is bought without your yes.'].forEach(t=>u.append(node('li',t)));
-  box.dataset.rules=1; box.replaceChildren(node('h2','The rules'),u,node('p','Click any task to see its own story.'));
+  box.replaceChildren(node('h2','The rules'),u,node('p','Click any lit window to follow that task through the night.'));
 }
 const stop=()=>{clearInterval(timer);timer=0;$('play').textContent=now>=540?'Play again':'Play the night'};
 $('play').onclick=()=>{ if(timer) return stop(); if(now>=540) now=0; $('play').textContent='Pause'; timer=setInterval(()=>{now=Math.min(540,now+1);draw();if(now>=540)stop()},75); };
