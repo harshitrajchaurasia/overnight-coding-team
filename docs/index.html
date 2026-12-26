@@ -39,7 +39,7 @@ const SKY=[[0,'#2b2a5e','#d9776b'],[80,'#12183f','#4a3f7d'],[300,'#0b102f','#1f2
 function sky(){
   let i=1; while(SKY[i][0]<now) i++; const [m0,a,b]=SKY[i-1],[m1,c,d]=SKY[i], p=100*(now-m0)/(m1-m0), t=now/540, s=$('sky').style;
   s.setProperty('--sky1',`color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2',`color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mx',68+t*24+'%'); s.setProperty('--my',6.4-Math.sin(t*Math.PI)*5+'rem'); s.setProperty('--mo',Math.min(1,(540-now)/120));
+  s.setProperty('--mx',78+t*14+'%'); s.setProperty('--my',6.4-Math.sin(t*Math.PI)*5+'rem'); s.setProperty('--mo',Math.min(1,(540-now)/120));
 }
 function draw(){
   sky(); $('clock').textContent=clock(now); $('time').value=now; $('time').setAttribute('aria-valuetext',clock(now));
