@@ -6,58 +6,73 @@
 <link rel="stylesheet" href="style.css">
 </head><body><main>
 <div class="sky" id="sky"><div class="moon"></div><div class="intro"><h1>A coding team that works overnight</h1>
-<p>One AI plans and reviews. Several others build, each in its own private copy of the app, and nobody gets to say "done" about their own work. Watch one simulated night: every lit window is a task, and finished work reaches the top floor.</p>
-<div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button></div></div>
+<p>Leave a list of tasks in the evening and wake up to finished work. AI builders each work in a private copy of the app, a script tests what they made, a different AI reviews it, and nobody gets to say "done" about their own work. Press play to watch a made-up night.</p>
+<div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button></div>
+<div class="now"><p id="now" aria-live="polite"></p><span id="ask" hidden><button data-a="yes">Yes, restock it</button><button data-a="no">No, leave the stock</button></span></div></div>
 <div class="board" id="board"></div></div>
+<p class="key"><span><i></i>A task</span><span><i class="back"></i>Sent back to be fixed</span><span><i class="off"></i>Paused</span><span><i class="ask"></i>Waiting for you</span><span>Click a lit window to follow that task.</span></p>
 <div class="below"><section><h2>What happened</h2><ul id="log" tabindex="0" aria-label="What happened, newest first"></ul></section><section id="about"></section></div>
 </main><footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
 <script>
 const $=i=>document.getElementById(i);
-const COLS=[['queue','Waiting','Street level'],['build','Building','Up to 4 at once'],['check','Checking','A script runs the tests'],['review','Review','A different AI reads it all'],['done','Merged','Top floor, work done']];
-const TASKS={a:'Password reset email',b:'Export orders to Excel',c:'Search on the products page',d:'Dark mode',e:'Faster home page',f:'Refund button',g:'Weekly sales report',h:'Fix the date on invoices'};
+const COLS=[['queue','Waiting','The list you left'],['build','Building','Up to 4 at once'],['check','Checking','A script runs the tests'],['review','Review','A different AI reads it'],['done','Merged','Finished, in the app']];
+const TASKS={a:'Password reset email',b:'Export orders to Excel',c:'Search products page',d:'Dark mode',e:'Faster home page',f:'Refund button',g:'Weekly sales report',h:'Fix the date on invoices'};
 // minute after 22:00, task, column, note on the card, line in the log, sent back?
-const E=[[3,'h','build','Copy 1','Four builders start, each with its own copy of the app and its own database.'],[3,'a','build','Copy 2'],[3,'b','build','Copy 3'],[3,'c','build','Copy 4'],
-[21,'h','check','Tests running'],[24,'h','review','Tests pass'],[24,'d','build','Copy 1','A builder is free, so Dark mode starts.'],[33,'h','done','First try','The invoice date fix is merged on the first try.'],
+const E=[[3,'h','build','Builder 1','Four builders start, each with its own copy of the app and its own database.'],[3,'a','build','Builder 2'],[3,'b','build','Builder 3'],[3,'c','build','Builder 4'],
+[21,'h','check','Tests running'],[24,'h','review','Tests pass'],[24,'d','build','Builder 1','A builder is free, so Dark mode starts.'],[33,'h','done','First try','The invoice date fix is merged on the first try.'],
 [41,'a','check','Tests running'],[46,'a','build','Pass 2: a test fails','The checker found a failing test in Password reset email. A fresh builder gets the task and the error.',1],
 [52,'b','check','Tests running'],[58,'b','review','Tests pass'],[71,'b','build','Pass 2: totals row missing','The reviewer read the Excel export against the request. The totals row is missing, so it goes back.',1],
 [78,'c','build','Unfinished code refused','A builder tried to save "TODO: handle empty search". The guard refused the edit and it wrote the real code.'],
-[89,'a','check','Tests running'],[94,'a','review','Tests pass'],[104,'c','check','Tests running'],[106,'a','done','Second try','Password reset email is merged.'],[106,'e','build','Copy 2'],
-[110,'c','review','Tests pass'],[121,'c','done','First try','Search on the products page is merged.'],[121,'f','build','Copy 4'],[133,'b','check','Tests running'],[139,'b','review','Tests pass'],
-[150,'b','done','Second try','The Excel export is merged, now with the totals row.'],[150,'g','build','Copy 3'],
+[89,'a','check','Tests running'],[94,'a','review','Tests pass'],[104,'c','check','Tests running'],[106,'a','done','Second try','Password reset email is merged.'],[106,'e','build','Builder 2'],
+[110,'c','review','Tests pass'],[121,'c','done','First try','The search on the products page is merged.'],[121,'f','build','Builder 4'],[133,'b','check','Tests running'],[139,'b','review','Tests pass'],
+[150,'b','done','Second try','The Excel export is merged, now with the totals row.'],[150,'g','build','Builder 3'],
 [172,null,null,null,'The AI plan reaches its usage limit. New work pauses. Nothing is lost and nothing extra is bought.'],[172,'d','build','Paused'],[172,'e','build','Paused'],[172,'f','build','Paused'],[172,'g','build','Paused'],
-[290,null,null,null,'The limit resets at 02:50. The timer notices and carries on.'],[290,'d','build','Copy 1'],[290,'e','build','Copy 2'],[290,'f','build','Copy 4'],[290,'g','build','Copy 3'],
+[290,null,null,null,'The limit resets at 02:50. The timer notices and carries on.'],[290,'d','build','Builder 1'],[290,'e','build','Builder 2'],[290,'f','build','Builder 4'],[290,'g','build','Builder 3'],
 [318,'d','check','Tests running'],[325,'d','review','Tests pass'],[340,'d','done','First try','Dark mode is merged.'],[347,'e','check','Tests running'],[352,'e','build','Restarted after a crash','The home page run crashed. The timer sees it within ten minutes and starts it again.',1],
-[366,'f','queue','Waiting for your answer','Refund button: "Should a refund also restock the item?" That is a business decision, so it asks you and works on something else.'],[381,'g','check','Tests running'],[388,'g','review','Tests pass'],[402,'g','done','First try','Weekly sales report is merged.'],
-[431,'e','check','Tests running'],[437,'e','review','Tests pass'],[452,'e','done','Second try','Faster home page is merged.'],[540,null,null,null,'Good morning. Seven tasks are merged and one question is waiting for you.']];
+[366,'f','queue','Needs your answer','Refund button: "Should a refund also restock the item?" That is a business decision, so it asks you and works on something else.'],[381,'g','check','Tests running'],[388,'g','review','Tests pass'],[402,'g','done','First try','Weekly sales report is merged.'],
+[431,'e','check','Tests running'],[437,'e','review','Tests pass'],[452,'e','done','Second try','Faster home page is merged.'],[540,null,null,null,'Good morning. Seven tasks are merged. One needs you: should a refund also restock the item?']];
 const clock=m=>String((22+Math.floor(m/60))%24).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
 const node=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
-let now=0,timer,picked,shown;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let now=0,timer,picked,shown,answer,hold=0;
 const SKY=[[0,'#2b2a5e','#d9776b'],[80,'#12183f','#4a3f7d'],[300,'#0b102f','#1f2960'],[430,'#1c2c66','#8a5f86'],[540,'#2d62a3','#f3b27a']];
 function sky(){
   let i=1; while(SKY[i][0]<now) i++; const [m0,a,b]=SKY[i-1],[m1,c,d]=SKY[i], p=100*(now-m0)/(m1-m0), t=now/540, s=$('sky').style;
   s.setProperty('--sky1',`color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2',`color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mx',58+t*34+'%'); s.setProperty('--my',30-Math.sin(t*Math.PI)*25+'%'); s.setProperty('--mo',Math.min(1,(540-now)/120));
+  s.setProperty('--mx',68+t*24+'%'); s.setProperty('--my',6.4-Math.sin(t*Math.PI)*5+'rem'); s.setProperty('--mo',Math.min(1,(540-now)/120));
 }
 function draw(){
   sky(); $('clock').textContent=clock(now); $('time').value=now; $('time').setAttribute('aria-valuetext',clock(now));
-  const seen=E.filter(e=>e[0]<=now).length+'/'+picked; if(seen===shown) return; shown=seen;  // rebuild only when something changed, so clicks never miss
+  const seen=E.filter(e=>e[0]<=now).length+'/'+picked+answer; if(seen===shown) return; shown=seen;  // rebuild only when something changed, so clicks never miss
   const at=Object.fromEntries(Object.keys(TASKS).map(k=>[k,{col:'queue',note:'Ready to start'}])), log=[[0,'Eight tasks are waiting. You close your laptop.']], held=document.activeElement?.dataset?.k;
   for(const [m,k,col,note,line,back] of E){ if(m>now) break; if(k) at[k]={col,note,back,m}; if(line) log.push([m,line]); }
+  if(now>=540&&answer){ at.f={col:'build',note:'Your answer: '+answer,m:541}; log.push([541,'You answered "'+answer+'". A builder starts on the Refund button with that written into the task.']); }
+  $('now').textContent=now?log.at(-1)[1]:'Eight tasks are waiting. You close your laptop.'; $('ask').hidden=!(now>=540&&!answer);
+  const was=new Map([...document.querySelectorAll('.task')].map(b=>[b.dataset.k,b.getBoundingClientRect()]));
   $('board').replaceChildren(...COLS.map(([id,name,sub])=>{ const c=node('section',0,'col'), head=node('div'), rooms=node('div',0,'rooms'); head.append(node('h2',name),node('p',sub)); c.append(head,rooms);
-    Object.keys(TASKS).filter(k=>at[k].col===id).sort((x,y)=>(at[x].m||0)-(at[y].m||0)).forEach(k=>{ const b=node('button',TASKS[k],'task'+(at[k].back?' back':'')+(at[k].note==='Paused'?' off':'')+(picked===k?' on':'')); b.type='button'; b.dataset.k=k; b.setAttribute('aria-pressed',picked===k); b.append(node('small',at[k].note)); b.onclick=()=>{picked=picked===k?null:k;draw()}; rooms.append(b); });
+    Object.keys(TASKS).filter(k=>at[k].col===id).sort((x,y)=>(at[x].m||0)-(at[y].m||0)).forEach(k=>{ const b=node('button',TASKS[k],'task'+(at[k].back?' back':'')+(at[k].note==='Paused'?' off':'')+(at[k].note==='Needs your answer'?' ask':'')+(picked===k?' on':'')); b.type='button'; b.dataset.k=k; b.setAttribute('aria-pressed',picked===k); b.append(node('small',at[k].note)); b.onclick=()=>{picked=picked===k?null:k;draw();if(picked) $('about').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})}; rooms.append(b); });
     while(rooms.children.length<8) rooms.append(node('div',0,'room')); return c; }));
+  // the lamps travel from floor to floor instead of jumping
+  if(!calm) for(const b of document.querySelectorAll('.task')){ const a=was.get(b.dataset.k), z=b.getBoundingClientRect(); if(a&&(Math.abs(a.x-z.x)>2||Math.abs(a.y-z.y)>2)) b.animate([{transform:`translate(${a.x-z.x}px,${a.y-z.y}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.35,0,.15,1)'}); }
   if(held) document.querySelector('[data-k="'+held+'"]')?.focus({preventScroll:true});
   $('log').replaceChildren(...log.reverse().map(([m,t])=>{const l=node('li');l.append(node('b',clock(m)),t);return l;}));
   about();
 }
+const back=()=>{const b=node('button','Back to the rules','link');b.onclick=()=>{picked=null;draw()};return b;};
 function about(){
-  const box=$('about'); if(picked){ const u=node('ul'); u.id='log2'; E.filter(e=>e[1]===picked&&e[0]<=now).forEach(e=>u.append(node('li',clock(e[0])+'  '+COLS.find(c=>c[0]===e[2])[1]+'. '+e[3]))); box.replaceChildren(node('h2',TASKS[picked]),u.children.length?u:node('p','Not started yet.')); return; }
+  const box=$('about'); if(picked){ const u=node('ul'); u.id='log2'; E.filter(e=>e[1]===picked&&e[0]<=now).forEach(e=>u.append(node('li',clock(e[0])+'  '+COLS.find(c=>c[0]===e[2])[1]+'. '+e[3]))); box.replaceChildren(node('h2',TASKS[picked]),u.children.length?u:node('p','Not started yet. Press play, or drag the time.'),back()); return; }
  const u=node('ul');
   ['A task says exactly what "done" looks like before anyone starts.','The builder never decides it is finished. A script runs the tests again.','The reviewer is a different AI, because AIs are too kind to their own work.','Failed work restarts in a fresh session with the error, up to a limit.','Builders cannot merge or deploy.','No extra AI usage is bought without your yes.'].forEach(t=>u.append(node('li',t)));
   box.replaceChildren(node('h2','The rules'),u,node('p','Click any lit window to follow that task through the night.'));
 }
 const stop=()=>{clearInterval(timer);timer=0;$('play').textContent=now>=540?'Play again':'Play the night'};
-$('play').onclick=()=>{ if(timer) return stop(); if(now>=540) now=0; $('play').textContent='Pause'; timer=setInterval(()=>{now=Math.min(540,now+1);draw();if(now>=540)stop()},75); };
-$('time').oninput=e=>{now=+e.target.value;draw();if(!timer)stop()}; $('end').onclick=()=>{now=540;stop();draw()};
+$('play').onclick=()=>{ if(timer) return stop(); if(now>=540){now=0;answer=null} hold=0; $('play').textContent='Pause'; if(innerWidth<=620) document.querySelector('.bar').scrollIntoView({behavior:calm?'auto':'smooth'}); timer=setInterval(tick,60); };
+// quick through the quiet hours, with a stop to read whenever something is said
+function tick(){
+  if(hold>0) return hold--; const next=E.find(e=>e[0]>now)[0]; now=Math.min(next,now+(next-now>20?5:1.5)); draw();
+  if(now===next) hold=E.some(e=>e[0]===now&&e[4])?28:6; if(now>=540) stop();
+}
+for(const b of $('ask').children) b.onclick=()=>{answer=b.dataset.a==='yes'?'yes, restock it':'no, leave the stock';draw();$('play').focus({preventScroll:true})};
+$('time').oninput=e=>{now=+e.target.value;hold=0;if(now<540)answer=null;draw();if(!timer)stop()}; $('end').onclick=()=>{now=540;stop();draw()};
 draw(); window.ready=true;
 </script></body></html>
