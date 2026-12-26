@@ -13,23 +13,18 @@ I built this for a web app of my own and ran it around the clock: about 100 task
 This is the orchestrator and workers pattern (one agent leads, many build), with separate parts that judge the work.
 
 ```mermaid
-flowchart LR
-  You([You]) -- list, answers --> Boss[Superboss<br>plans, reviews, merges]
-  Boss -- questions --> You
-  Boss -- clear tasks --> Queue[(Queue)]
-  Queue --> W1[Worker 1]
-  Queue --> W2[Worker 2]
-  Queue --> W8[Worker ... 8]
-  W1 & W2 & W8 --> V{Verifier<br>runs the tests}
-  V -- fails --> Again[Fresh worker session<br>with the error]
-  V -- passes --> R{Reviewer<br>a different AI}
-  R -- incomplete --> Again
-  Again --> V
-  R -- complete --> Boss
-  Boss -- merge and deploy --> App[(The app)]
-  Auto((Autopilot<br>every 10 min)) -. starts, restarts, waits out limits .-> Queue
-  Auto -. keeps alive .-> Boss
+flowchart TB
+  You([You leave a list]) --> Boss[Superboss writes clear tasks]
+  Boss --> Queue[(Queue)]
+  Auto((Autopilot)) -. every 10 min .-> Queue
+  Queue --> W1[Worker 1] & W2[Worker 2] & W8[Worker ... 8]
+  W1 & W2 & W8 --> V{Verifier runs the tests}
+  V -- pass --> R{Reviewer, a different AI}
+  R -- complete --> Final[Superboss reads every change]
+  Final -- merge and deploy --> App[(The app)]
 ```
+
+When the tests fail or the reviewer finds a gap, a fresh worker session gets the task again with the report.
 
 | Part | What it is | Its job | Where |
 |---|---|---|---|
