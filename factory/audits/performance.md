@@ -1,0 +1,1 @@
+Area: performance for the target devices (describe them, e.g. cheap Android phones on 4G). Look for: client-side code that could run on the server, large libraries imported into client bundles, images without sizes, data fetched per item in loops (N+1 queries), missing caching on shared public reads, heavy work on the request path.

@@ -1,0 +1,22 @@
+{
+  "model": "opus",
+  "autoCompactEnabled": true,
+  "autoCompactWindow": 200000,
+  "idleCompaction": true,
+  "autoContinueAtUsageLimit": true,
+  "askUserQuestionTimeout": "10m",
+  "autoMode": {
+    "environment": [
+      "**Primary use of Claude Code**: 24/7 superboss of a development factory for <PROJECT> (see docs/FACTORY.md)",
+      "**Trusted repo**: <absolute path> and its origin remote",
+      "**CI/CD deploy targets**: <how prod is deployed; only via the deploy script>",
+      "**Sensitive data locations**: .env, secrets/ — never commit, echo into logs or paste into docs",
+      "**Sensitive remote targets**: anything named prod/production; deploys only through the deploy script"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "<commands that start production by hand, e.g. Bash(docker compose -p myapp-prod up*)>",
+      "<commands that create billable cloud resources>"
+    ]
+  }
+}

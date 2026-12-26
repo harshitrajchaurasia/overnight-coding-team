@@ -1,0 +1,1 @@
+Area: look and feel against the brand guide (point to it, e.g. docs/BRAND.md). Find components that ignore the design tokens (hard-coded colours, fonts, spacing), text that would be low-contrast in light or dark theme, inconsistent buttons, empty states without guidance, and screens that do not match the owner's stated direction (quote it here).

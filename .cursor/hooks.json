@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [{ "command": "python3 .cursor/hooks/factory_guard.py", "timeout": 10 }],
+    "postToolUse": [{ "command": "python3 .cursor/hooks/factory_guard.py", "timeout": 10 }],
+    "preCompact": [{ "command": "python3 .cursor/hooks/factory_guard.py", "timeout": 10 }],
+    "sessionStart": [{ "command": "python3 .cursor/hooks/factory_guard.py", "timeout": 10 }],
+    "sessionEnd": [{ "command": "python3 .cursor/hooks/factory_guard.py", "timeout": 10 }]
+  }
+}

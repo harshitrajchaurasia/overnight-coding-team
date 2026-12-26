@@ -1,0 +1,14 @@
+[Unit]
+Description=Development factory autopilot (dispatch queue, recover limits/crashes, keep the superboss Claude session alive)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@ROOT@
+Environment=HOME=@HOME@
+ExecStart=/usr/bin/bash @ROOT@/factory/autopilot.sh
+# Runners are started with setsid; KillMode=process keeps them alive when this oneshot ends.
+KillMode=process
+TimeoutStartSec=600
+Nice=5

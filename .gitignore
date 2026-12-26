@@ -1,0 +1,5 @@
+__pycache__/
+factory/factory.env
+secrets/
+.factory/
+factory/queue.txt

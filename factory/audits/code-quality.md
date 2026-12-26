@@ -1,0 +1,1 @@
+Area: code quality and correctness. Look for real bugs: wrong conditions, off-by-one dates and timezones (state your users' timezone here), unhandled promise rejections, race conditions in server handlers, transactions that should wrap several writes, dead code, duplicated logic that has already drifted apart.

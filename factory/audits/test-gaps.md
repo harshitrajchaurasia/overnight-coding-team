@@ -1,0 +1,1 @@
+Area: test gaps. Compare the pure logic with its unit tests and the user flows with the E2E specs. List the most important untested rules or flows (money, access control, grading/scoring, deadlines, data export, consent), and tests that would still pass if the code they test were broken (weak assertions).

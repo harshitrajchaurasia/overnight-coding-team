@@ -1,0 +1,7 @@
+# development factory (add to the project's .gitignore)
+.sandbox/
+.factory/
+factory/queue.txt
+factory/queue.txt.lock
+factory/queue.txt.tmp
+factory/factory.env

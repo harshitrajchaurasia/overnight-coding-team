@@ -1,0 +1,9 @@
+# factory/queue.txt (git-ignored): one task per line, dispatched top to bottom by autopilot.sh every 10 minutes.
+# <task-id> [model] [minutes] [nosandbox]
+#   task-id   = factory/tasks/<task-id>.md must exist
+#   model     = auto (default; cheap, unlimited on Cursor Pro+) or a named model for hard tasks
+#   minutes   = time cap for all passes together (default 60; UI features 90-120)
+#   nosandbox = pure-logic task, no app sandbox needed (does not use a sandbox slot)
+# Edit with factory/queue.sh (locks the file) rather than by hand while the autopilot runs.
+T1-example-feature auto 90
+T2-example-logic auto 45 nosandbox

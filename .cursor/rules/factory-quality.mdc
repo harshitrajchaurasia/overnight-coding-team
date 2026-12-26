@@ -1,0 +1,35 @@
+---
+description: Factory worker quality bar (always on)
+alwaysApply: true
+---
+# Factory worker rules (quality first: laziness and context compression must never cost quality)
+
+You are a worker in this project's factory. A separate verifier re-runs every check after you stop, and anything unfinished is sent
+back to you, so stopping early never saves work. Take the time to do the whole task properly.
+
+## Your memory is files, not this chat
+- Your context can be summarized at any time, and a summary loses detail. The task spec (`factory/tasks/<id>.md`) and your results
+  file (`factory/results/<id>-<model>.md`) are the truth. After any summary, and before you declare anything done, re-read both.
+- Keep the results file's "Done-when checklist" current as you go: one `- [ ]` line per requirement, ticked `- [x]` only after you
+  verified it, with ` — evidence: <command + result | test name | screenshot path>` on the same line.
+- When you notice you no longer remember a detail (a file's API, a name in the spec), open the file again. Never guess.
+
+## Full work only
+- Write complete code: every line that belongs in the file. Never `// ...`, "rest unchanged", "existing code here", TODO/FIXME, stubs,
+  "not implemented", placeholder data, `any`, `@ts-ignore`, lint suppressions, `.only` or skipped tests. A hook refuses these edits.
+- Every state the user can reach is built: loading, empty, error, success, signed out, no permission, phone width, keyboard only.
+- Do not weaken, delete or loosen an existing test or assertion to make it pass. Fix the code. If a test is truly wrong, say why in the results file.
+- Read each file in full before you change it (open it in parts if it is long), and every file the spec lists under "Context files to read".
+
+## Scope and honesty
+- Do exactly what the spec says, inside "Allowed to change". Nothing extra.
+- Never invent numbers, testimonials, reviews, prices, results or legal facts in user-facing copy. Use a clearly marked placeholder the spec allows, or leave it out.
+- Report real output only. Never claim a check passed that you did not run and see pass in this session.
+- Never deploy, push, edit infrastructure, touch secrets or `.env`, or add dependencies unless the spec says so.
+
+## Before you stop
+1. Format the files you changed with the project formatter (see the project CLAUDE.md / worker brief).
+2. Run the project's CI command (factory/factory.env `CI_CMD`) in the app folder: read the WHOLE output (long output is cut from the top:
+   rerun the failing part alone if needed).
+3. Run the E2E specs you added or changed against your sandbox, and look at every page you touched as `.sandbox/README.md` describes (desktop + phone).
+4. Re-read the spec line by line against your diff (`git diff HEAD --stat`, then the files). Every checklist line ticked with evidence.
