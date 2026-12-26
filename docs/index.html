@@ -3,11 +3,11 @@
 <title>An AI factory that codes overnight</title><meta name="description" content="Watch AI agents work together for one simulated night: a boss agent plans, worker agents build side by side, a script tests, a second AI reviews and only the boss can merge. Then learn which model to put behind each agent and set up your own.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312183f'/><circle cx='25' cy='7' r='3.5' fill='%23fdf3d3'/><path d='M3 30V16l8-6v6l8-6v6h10v14z' fill='%233a3f7c'/><path d='M7 20h5v5H7zM15 20h5v5h-5z' fill='%23ffd76a'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head><body><main>
 <div class="sky" id="sky">
 <header class="hero view" id="top"><div class="topline"><div class="home"><a href="https://harshit.saakura.dev/projects/#overnight-coding-team"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="5" height="5" rx="1"/><rect x="9.25" y="1.75" width="5" height="5" rx="1"/><rect x="1.75" y="9.25" width="5" height="5" rx="1"/><rect x="9.25" y="9.25" width="5" height="5" rx="1"/></svg>More projects</a><a href="https://github.com/harshitrajchaurasia/overnight-coding-team" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.25-.6-.86-1.23-.85-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a></div><nav><a href="#why">Why it works</a><a href="#agents">Agents and models</a><a href="#build">Build your own</a></nav></div>
-<div class="moon"></div>
+<div class="stars" aria-hidden="true"></div><div class="moon"></div>
 <div class="intro"><h1>An AI factory that codes overnight</h1><p>One AI plans, others build, and nothing ships until two judges agree.</p><button id="begin">Play the night</button></div></header>
 <section class="plant view" id="factory" aria-label="The factory">
 <div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button>
@@ -23,12 +23,13 @@
 <section class="bay gate" data-s="review"><h2><button>Reviewer</button></h2><div class="pic" data-art="reviewer"></div><div class="slot"></div><ul class="checks"></ul></section>
 <section class="bay pilot" data-s="pilot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="hand" d="M20 20V9"/></svg><h2><button>Autopilot</button></h2><p id="pilot"></p></section>
 </div>
-</section></div>
+</section><div class="sep" aria-hidden="true"><b><i></i></b></div></div>
 
 <section class="view" id="picture"><h2>One night, eight tasks</h2><p class="kinds" id="kinds"></p><div id="night"></div></section>
 
+<div class="sep" aria-hidden="true"><b><i></i></b></div>
 <section class="view" id="why"><h2>Why not one long chat?</h2>
-<div class="duels">
+<div class="duels run">
 <div><h3>Memory</h3><div class="chat"><div class="scene fade"><i></i><i></i><i></i><i></i><i></i></div><p>Forgets details after hours</p></div><div class="fact"><div class="scene sheets"><i></i><i></i><i></i></div><p>Every try gets the whole task again</p></div></div>
 <div><h3>Honesty</h3><div class="chat"><div class="scene on"><span data-art="worker"></span><q>Done!</q></div><p>Grades its own work, too kindly</p></div><div class="fact"><div class="scene on" data-art="verifier reviewer"></div><p>Two judges have to agree</p></div></div>
 <div><h3>Speed</h3><div class="chat"><div class="scene on" data-art="worker"></div><p>One thing at a time</p></div><div class="fact"><div class="scene on" data-art="worker worker worker worker"></div><p>Many workers, side by side</p></div></div>
@@ -36,25 +37,30 @@
 </div>
 </section>
 
-<section class="view proof" id="proof"><p>I ran this around the clock on an app of my own. About 100 tasks finished, most with a score of 4 or 5 out of 5.</p><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/LESSONS.md">Read the 18 lessons</a></section>
+<div class="sep" aria-hidden="true"><b><i></i></b></div>
+<section class="view proof" id="proof"><div class="stars" aria-hidden="true"></div><p>I ran this around the clock on an app of my own. About 100 tasks finished, most with a score of 4 or 5 out of 5.</p><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/LESSONS.md">Read the 18 lessons</a></section>
 
+<div class="sep" aria-hidden="true"><b><i></i></b></div>
 <section class="view" id="agents"><h2>Pay for judgement, save on typing</h2>
 <ol class="run" id="floors"></ol></section>
 
+<div class="sep" aria-hidden="true"><b><i></i></b></div>
 <section class="view" id="start"><h2>Start tonight, grow when it works</h2>
-<div class="bigs">
+<div class="bigs run">
 <button class="big" data-open="step1"><span class="scene on" data-art="worker"></span><b>One long session</b><span>A task list, one agent, one loop</span><em>Show me how</em></button>
 <button class="big" data-open="step2"><span class="scene on" data-art="worker verifier reviewer"></span><b>One worker, two judges</b><span>Send one small task through</span><em>Show me how</em></button>
 <button class="big" data-open="step3"><span class="scene on" data-art="boss worker worker worker"></span><b>The whole factory</b><span>Fill the queue and go to bed</span><em>Show me how</em></button>
 </div>
 <button class="link" data-open="lesson">What does a good task look like?</button></section>
 
+<div class="sep roofs" aria-hidden="true"><i class="chimney"></i><i class="chimney"></i></div>
 <section class="build" id="build"><div class="view"><h2>Build your own factory</h2>
 <label class="count">Workers at once <output id="b-n">2</output><input type="range" id="b-runs" min="1" max="8" value="2"></label>
 <div class="mine run" id="b-mine" aria-hidden="true"></div>
 <div class="get"><button data-open="setup">Get my setup</button><p id="b-mem" aria-live="polite"></p></div></div></section>
 
-<section class="dawn" id="contact"><div class="view"><h2>Rather have it built for you?</h2><p>I set up AI agents and automation for teams.</p><a class="go" href="https://harshit.saakura.dev">See my work</a></div></section>
+<div class="sep" aria-hidden="true"><b><i></i></b></div>
+<section class="dawn" id="contact"><div class="sun" aria-hidden="true"></div><svg class="birds" viewBox="0 0 120 50" aria-hidden="true"><path d="M4 20q8-9 14 0q6-9 14 0"/><path d="M46 38q7-8 12 0q5-8 12 0"/><path d="M84 14q6-7 11 0q5-7 11 0"/></svg><div class="town" aria-hidden="true"></div><div class="view"><h2>Rather have it built for you?</h2><p>I set up AI agents and automation for teams.</p><a class="go" href="https://harshit.saakura.dev">See my work</a></div></section>
 </main>
 <nav id="rail" aria-label="Screens"></nav>
 <dialog id="box" class="run"><button class="shut">Close</button><div id="inside"></div></dialog>
@@ -85,5 +91,5 @@ Facts: numbers start again at 1 every year</code></pre></dialog>
 <h3>3. Your settings, in factory/factory.env</h3><pre><code id="b-env"></code></pre>
 <p class="note"><b>Before you press go:</b> the agents run commands and change code. Use test data and no production passwords. Several agents use far more AI than one chat, so choose a plan with a fixed price.</p></dialog>
 <footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
-<script src="factory.js?v=5"></script><script src="parts.js?v=5"></script><script src="build.js?v=5"></script>
+<script src="factory.js?v=6"></script><script src="parts.js?v=6"></script><script src="build.js?v=6"></script>
 </body></html>

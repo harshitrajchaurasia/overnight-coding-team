@@ -71,10 +71,13 @@ $('night').innerHTML = Object.keys(TASKS).filter(k => !'si'.includes(k)).map(k =
 $('kinds').innerHTML = ['', 'back', 'ask', 'done'].map(c => `<span><i class="${c}"></i>${KIND[c]}</span>`).join('');
 draw();
 
+// the sentence lights up word by word while you scroll
+for (const p of document.querySelectorAll('.proof p')) p.innerHTML = p.textContent.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
+
 // ---- one screen, one idea: a lit window shows where you are, and whatever is out of sight rests
 const views = [...document.querySelectorAll('main .view')];
 $('rail').innerHTML = views.map(v => { const t = v.querySelector('h1, h2')?.textContent; return `<a href="#${v.id || v.parentNode.id}" title="${{ factory: 'The factory', proof: 'Does it work?' }[v.id] || t}"></a>`; }).join('');
 for (const a of $('rail').children) a.setAttribute('aria-label', a.title);
 const here = new IntersectionObserver(L => L.forEach(e => $('rail').children[views.indexOf(e.target)].classList.toggle('here', e.isIntersecting)), { rootMargin: '-50% 0px -49.9% 0px' }); views.forEach(v => here.observe(v));
-const rest = new IntersectionObserver(L => L.forEach(e => { e.target.classList.toggle('asleep', !e.isIntersecting); if (e.target.id === 'factory') onScreen = e.isIntersecting; })); views.forEach(v => rest.observe(v));
+const rest = new IntersectionObserver(L => L.forEach(e => { e.target.classList.toggle('asleep', !e.isIntersecting); if (e.target.id === 'factory') onScreen = e.isIntersecting; })); [...views, ...document.querySelectorAll('.sep, .dawn')].forEach(v => rest.observe(v));
 window.ready = true;
