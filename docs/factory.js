@@ -2,7 +2,7 @@
 const $ = i => document.getElementById(i);
 // name, points that make it "done", file it works on
 const TASKS = { a: ['Password reset', 5, 'reset'], b: ['Excel export', 5, 'export'], c: ['Product search', 4, 'search'], d: ['Dark mode', 6, 'colors'], e: ['Faster home page', 4, 'home'],
-  f: ['Refund button', 5, 'refund'], g: ['Weekly report', 5, 'weekly'], h: ['Invoice date fix', 3, 'invoice'], s: ['Security inspection', 3, 'read only'], i: ['Limit sign-in attempts', 4, 'limit'] };
+  f: ['Refund button', 5, 'refund'], g: ['Weekly report', 5, 'weekly'], h: ['Invoice date fix', 3, 'date'], s: ['Security check', 3, 'read only'], i: ['Limit sign-in attempts', 4, 'limit'] };
 const NAMES = { queue: 'Queue', w1: 'Worker 1', w2: 'Worker 2', w3: 'Worker 3', w4: 'Worker 4', check: 'Verifier', review: 'Reviewer', boss: 'Superboss', done: 'The app', owner: 'You' };
 // minute after 22:00, task, where it goes, note, line in the story, sent back?
 const E = [
@@ -68,7 +68,7 @@ const SKY = [[0, '#2b2a5e', '#d9776b'], [80, '#12183f', '#4a3f7d'], [300, '#0b10
 function sky() {
   let i = 1; while (SKY[i][0] < now) i++; const [m0, a, b] = SKY[i - 1], [m1, c, d] = SKY[i], p = 100 * (now - m0) / (m1 - m0), t = now / 540, s = $('sky').style;
   s.setProperty('--sky1', `color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2', `color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mx', 80 + t * 12 + '%'); s.setProperty('--my', 6.4 - Math.sin(t * Math.PI) * 5 + 'rem'); s.setProperty('--mo', Math.min(1, (540 - now) / 120));
+  s.setProperty('--mx', 80 + t * 12 + '%'); s.setProperty('--my', 3.2 - Math.sin(t * Math.PI) * 2.4 + 'rem'); s.setProperty('--mo', Math.min(1, (540 - now) / 120));
 }
 const text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 function draw() {
@@ -120,7 +120,7 @@ function about() {
 // ---- belts, measured from where the machines stand
 let R = {}, wide;
 function lay() {
-  const o = $('board').getBoundingClientRect(); wide = !matchMedia('(max-width: 1200px)').matches;
+  const o = $('board').getBoundingClientRect(); wide = !matchMedia('(max-width: 1270px)').matches;
   for (const s in bay) { const r = bay[s].getBoundingClientRect(); R[s] = { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; }
   $('belts').replaceChildren(); if (!wide) return;
   R.cy = (R.w1.b + R.w3.t) / 2; R.gy = (R.boss.b + R.queue.t) / 2; R.by = (R.queue.b + R.pilot.t) / 2; R.gx = (R.queue.r + R.w1.l) / 2;
@@ -150,7 +150,7 @@ function carry(k, a, b) {
 
 // ---- controls
 const stop = () => { clearInterval(timer); timer = 0; $('play').textContent = now >= 540 ? 'Play again' : 'Play the night'; };
-$('play').onclick = () => { if (timer) { stop(); return draw(); } if (now >= 540) { now = 0; answer = null; } hold = 0; $('play').textContent = 'Pause'; if (!wide) document.querySelector('.bar').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); timer = setInterval(tick, 60); draw(); };
+$('play').onclick = () => { if (timer) { stop(); return draw(); } if (now >= 540) { now = 0; answer = null; } hold = 0; $('play').textContent = 'Pause'; if (!wide || bay.pilot.getBoundingClientRect().bottom > innerHeight) document.querySelector('.bar').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); timer = setInterval(tick, 60); draw(); };
 // quick through the quiet hours, with a stop to read whenever something is said
 function tick() {
   if (hold > 0) return hold--; const next = E.find(e => e[0] > now)[0]; now = Math.min(next, now + (next - now > 40 ? 5 : 2)); if (now >= 540) stop(); draw();

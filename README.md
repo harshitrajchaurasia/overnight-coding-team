@@ -36,7 +36,30 @@ When the tests fail or the reviewer finds a gap, a fresh worker session gets the
 | Autopilot | Linux timer, every 10 minutes | Starts tasks, restarts crashes, waits out usage limits, sends free workers on inspections | `factory/autopilot.sh` |
 | You | The owner | Answer real business questions. Nothing stops while it waits | `factory/ask-owner.sh` |
 
-It needs a Linux machine, Claude Code and the Cursor CLI.
+## Which model behind which agent
+
+You do not need the best model everywhere. Pay for judgement at the start and the end, use an affordable model for the typing in between, and no AI where a script can decide.
+
+| Part | Model to put behind it | Why | In my factory |
+|---|---|---|---|
+| Superboss | The strongest you have | Vague tasks in, bad code out. Its judgement decides everything | `opus` |
+| Worker | Fast and affordable | It does most of the typing, and the checks catch a weak first draft | `auto` |
+| Last try | One size stronger than the worker | You pay for the better model only on the hard tasks | `claude-sonnet-5-5-high` |
+| Reviewer | Strong, from another maker than the worker | Two models from different makers are less likely to miss the same mistake | `gpt-5.3-codex-high` |
+| Inspector | The cheapest that can read code | It is often wrong, so the boss confirms every finding | `auto` |
+| Verifier, guard, autopilot | No AI | Scripts give the same answer every time, for free | |
+
+Models change every few months, the roles do not. Run `agent models` to see what your plan offers today.
+
+## Start tonight, grow when it works
+
+1. **One long session.** Write your tasks in one file, start Claude Code in tmux on a machine that stays on, and give it a loop: `/loop Take the next task from docs/TRACKER.md. Finish it, run the tests, commit, then update "Resume here" in that file. Never deploy.`
+2. **One worker and two judges.** Install the kit and send one small task through by hand: `bash factory/run-task.sh T1-my-task auto`
+3. **The whole factory.** Turn on the timer, fill the queue, add workers one by one and go to bed.
+
+**[Build your own factory](https://harshitrajchaurasia.github.io/overnight-coding-team/#build)**: choose the number of workers and the models, and copy the commands, the prompt and the settings.
+
+It needs a Linux machine, Claude Code and the Cursor CLI. Several agents use far more AI than one chat, so run it on plans with a fixed price and give it work that is worth it.
 
 **To set it up with an LLM:** open `START-HERE-PROMPT.md`, paste it into Claude Code (or another coding agent) running in your other
 project, and point it at this folder. It does the steps below with you.

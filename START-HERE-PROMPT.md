@@ -1,10 +1,11 @@
 # Paste everything below the line into Claude Code (or another coding agent) started in your project's folder.
-# First unzip the kit somewhere on the same machine and put its path where it says <KIT PATH>.
+# First clone the kit somewhere on the same machine and put its path where it says <KIT PATH>.
+# https://harshitrajchaurasia.github.io/overnight-coding-team/#build writes a shorter version with your choices filled in.
 
 ---
 
 I want this project to be developed by an autonomous "development factory": you (this Claude Code session) are the **superboss**, and
-headless Cursor CLI agents are the **workers**. A working kit from another project is at `<KIT PATH>` (unzipped). Set it up here,
+headless Cursor CLI agents are the **workers**. A working kit from another project is at `<KIT PATH>`. Set it up here,
 adapted to THIS project, and then start running it.
 
 **Read first, in this order, all of each:** `<KIT PATH>/README.md`, `<KIT PATH>/docs/FACTORY.md`, `<KIT PATH>/factory/AUTOPILOT.md`,
