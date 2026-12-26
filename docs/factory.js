@@ -68,7 +68,7 @@ const SKY = [[0, '#2b2a5e', '#d9776b'], [80, '#12183f', '#4a3f7d'], [300, '#0b10
 function sky() {
   let i = 1; while (SKY[i][0] < now) i++; const [m0, a, b] = SKY[i - 1], [m1, c, d] = SKY[i], p = 100 * (now - m0) / (m1 - m0), t = now / 540, s = $('sky').style;
   s.setProperty('--sky1', `color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2', `color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mx', 80 + t * 12 + '%'); s.setProperty('--my', 3.2 - Math.sin(t * Math.PI) * 2.4 + 'rem'); s.setProperty('--mo', Math.min(1, (540 - now) / 120));
+  s.setProperty('--mx', 4 + t * 68 + '%'); s.setProperty('--my', -1 - Math.sin(t * Math.PI) * .6 + 'rem'); s.setProperty('--mo', Math.min(1, (540 - now) / 120));
 }
 const text = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 function draw() {

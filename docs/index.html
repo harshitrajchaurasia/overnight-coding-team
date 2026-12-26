@@ -5,14 +5,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body><main>
-<div class="sky" id="sky"><div class="moon"></div><div class="intro"><h1>An AI factory that codes overnight</h1>
+<div class="sky" id="sky"><div class="intro"><h1>An AI factory that codes overnight</h1>
 <p>One boss agent turns your list into clear tasks. Worker agents build them side by side, a script tests every result, a different AI reviews it, and only the boss can merge. Watch a made-up night, then build your own.</p><nav><a href="#why">Why it works</a><a href="#agents">Agents and models</a><a class="go" href="#build">Build your own</a></nav></div>
 <div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button>
 <div class="now"><p id="now" aria-live="polite"></p><span id="ask" hidden><button data-a="yes">Yes, restock it</button><button data-a="no">No, leave the stock</button></span></div></div>
 
 <div class="board" id="board">
 <div class="wall top"></div><div class="wall low"></div><svg id="belts" aria-hidden="true"></svg>
-<section class="you" data-s="owner"><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2>You</h2><p id="you"></p><div class="slot"></div></div></section>
+<section class="you" data-s="owner"><div class="moon"></div><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2>You</h2><p id="you"></p><div class="slot"></div></div></section>
 <section class="bay boss" data-s="boss"><div><h2><a href="#who-boss">Superboss</a></h2><p>The orchestrator agent</p><p class="says" id="boss"></p></div><div class="monitors" aria-hidden="true"><div class="wallscreens" id="screens"></div><p>One screen per task</p></div><div class="slot"></div></section>
 <section class="bay app" data-s="done"><h2><a href="#who-boss">The app</a></h2><p>Merged work</p><div class="slot"></div></section>
 <section class="bay queue" data-s="queue"><h2><a href="#start">Queue</a></h2><p>Tasks ready to start</p><div class="slot"></div></section>
