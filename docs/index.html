@@ -5,64 +5,61 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body><main>
-<div class="sky" id="sky"><div class="intro"><a class="back" href="https://harshit.saakura.dev/">&larr; Back to portfolio</a><h1>An AI factory that codes overnight</h1>
-<p>One boss agent turns your list into clear tasks. Worker agents build them side by side, a script tests every result, a different AI reviews it, and only the boss can merge. Watch a made-up night, then build your own.</p><nav><a href="#why">Why it works</a><a href="#agents">Agents and models</a><a class="go" href="#build">Build your own</a></nav></div>
+<div class="sky" id="sky"><div class="intro"><a class="home" href="https://harshit.saakura.dev/">&larr; Back to portfolio</a><h1>An AI factory that codes overnight</h1>
+<p>One boss agent turns your list into clear tasks. Worker agents build them side by side, a script tests every result, a different AI reviews it, and only the boss can merge. Watch a made-up night, or click any room to look inside.</p><nav><a href="#why">Why it works</a><a href="#agents">Agents and models</a><a class="go" href="#build">Build your own</a></nav></div>
 <div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button>
 <div class="now"><p id="now" aria-live="polite"></p><span id="ask" hidden><button data-a="yes">Yes, restock it</button><button data-a="no">No, leave the stock</button></span></div></div>
 
 <div class="board" id="board">
 <div class="wall top"></div><div class="wall low"></div><svg id="belts" aria-hidden="true"></svg>
-<section class="you" data-s="owner"><div class="moon"></div><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2>You</h2><p id="you"></p><div class="slot"></div></div></section>
-<section class="bay boss" data-s="boss"><div><h2><a href="#who-boss">Superboss</a></h2><p>The orchestrator agent</p><p class="says" id="boss"></p></div><div class="monitors" aria-hidden="true"><div class="wallscreens" id="screens"></div><p>One screen per task</p></div><div class="slot"></div></section>
-<section class="bay app" data-s="done"><h2><a href="#who-boss">The app</a></h2><p>Merged work</p><div class="slot"></div></section>
-<section class="bay queue" data-s="queue"><h2><a href="#start">Queue</a></h2><p>Tasks ready to start</p><div class="slot"></div></section>
+<section class="you" data-s="owner"><div class="moon"></div><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2><button>You</button></h2><p id="you"></p><div class="slot"></div></div></section>
+<section class="bay boss" data-s="boss"><div><h2><button>Superboss</button></h2><p>The orchestrator agent</p><p class="says" id="boss"></p></div><div class="monitors" aria-hidden="true"><div class="wallscreens" id="screens"></div><p>One screen per task</p></div><div class="slot"></div></section>
+<section class="bay app" data-s="done"><h2><button>The app</button></h2><p>Merged work</p><div class="slot"></div></section>
+<section class="bay queue" data-s="queue"><h2><button>Queue</button></h2><p>Tasks ready to start</p><div class="slot"></div></section>
 <div class="floor" id="floor"></div>
-<section class="bay gate" data-s="check"><h2><a href="#who-verifier">Verifier</a></h2><p>A script, no AI</p><svg viewBox="0 0 150 74" aria-hidden="true"><path class="frame" d="M26 72V14a8 8 0 0 1 8-8h82a8 8 0 0 1 8 8v58"/><path class="frame" d="M4 72h142"/><path class="head" d="M56 0h38v13H56z"/><path class="crate" d="M56 38h38v30H56z"/><path class="beam" d="M34 14h82"/></svg><div class="slot"></div><ul class="checks"></ul></section>
-<section class="bay gate" data-s="review"><h2><a href="#who-reviewer">Reviewer</a></h2><p>A different AI model</p><svg viewBox="0 0 150 74" aria-hidden="true"><path class="sheet" d="M46 4h58v68H46z"/><path class="text" d="M54 16h40M54 26h32M54 36h42M54 46h28M54 56h38"/><g class="lens"><circle cx="70" cy="26" r="14"/><path d="m80 36 14 14"/></g></svg><div class="slot"></div><ul class="checks"></ul></section>
-<section class="bay pilot" data-s="pilot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="hand" d="M20 20V9"/></svg><h2><a href="#who-autopilot">Autopilot</a></h2><p id="pilot"></p></section>
+<section class="bay gate" data-s="check"><h2><button>Verifier</button></h2><p>A script, no AI</p><div class="pic" data-art="verifier"></div><div class="slot"></div><ul class="checks"></ul></section>
+<section class="bay gate" data-s="review"><h2><button>Reviewer</button></h2><p>A different AI model</p><div class="pic" data-art="reviewer"></div><div class="slot"></div><ul class="checks"></ul></section>
+<section class="bay pilot" data-s="pilot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="hand" d="M20 20V9"/></svg><h2><button>Autopilot</button></h2><p id="pilot"></p></section>
 </div></div>
-<p class="key"><span><i></i>A task</span><span><i class="back"></i>Sent back to be fixed</span><span><i class="ask"></i>Waiting for you</span><span>Click a task to follow it, or a name to see what that part does.</span></p>
-<div class="below"><section><h2>What happened</h2><ul id="log" tabindex="0" aria-label="What happened, newest first"></ul></section><section id="about"></section></div>
+<div class="below"><section><h2>The night in one picture</h2><p class="kinds" id="kinds"></p><div id="night"></div></section>
+<section><h2>The rules</h2><ul class="rules">
+<li><span class="pic on" data-art="queue"></span>Every task says what "done" means</li>
+<li><span class="pic on" data-art="worker"></span>Workers never judge their own work</li>
+<li><span class="pic on" data-art="reviewer"></span>Builder and judge are different AIs</li>
+<li><span class="pic on" data-art="last"></span>Failed work gets a fresh start, with a limit</li>
+<li><span class="pic on" data-art="app"></span>Only the boss can merge</li>
+<li><span class="pic on" data-art="you"></span>No extra AI is bought without your yes</li></ul></section></div>
 <section class="why" id="why"><h2>Why a factory beats one long chat</h2>
-<div class="pairs">
-<div><h3>A long chat forgets</h3><p>After hours of work an AI sums up its own memory and loses details. Here every attempt is a fresh session that gets the whole task again, and progress is kept in files.</p></div>
-<div><h3>An AI says "done" too early</h3><p>It grades its own work too kindly. Here a script runs the tests and a different AI looks for gaps, so finished means finished.</p></div>
-<div><h3>One agent does one thing</h3><p>Here several workers build at the same time without stepping on each other, because each has its own copy of the app.</p></div>
-<div><h3>Nights are lost</h3><p>A crash, a usage limit or one open question stops a normal session until you are back. Here a timer picks the work up again.</p></div>
+<div class="duels">
+<div><h3>Memory</h3><div class="chat"><div class="scene fade"><i></i><i></i><i></i><i></i><i></i></div><p>Forgets details after hours</p></div><div class="fact"><div class="scene sheets"><i></i><i></i><i></i></div><p>Every try gets the whole task again</p></div></div>
+<div><h3>Honesty</h3><div class="chat"><div class="scene on"><span data-art="worker"></span><q>Done!</q></div><p>Grades its own work, too kindly</p></div><div class="fact"><div class="scene on" data-art="verifier reviewer"></div><p>Two judges have to agree</p></div></div>
+<div><h3>Speed</h3><div class="chat"><div class="scene on" data-art="worker"></div><p>One thing at a time</p></div><div class="fact"><div class="scene on" data-art="worker worker worker worker"></div><p>Many workers, side by side</p></div></div>
+<div><h3>Nights</h3><div class="chat"><div class="scene shift"><i></i><b>Crash</b></div><p>Stops until you are back</p></div><div class="fact"><div class="scene shift"><i></i><b>Crash</b><i></i></div><p>A timer picks the work up again</p></div></div>
 </div>
-<p class="proof">I ran this around the clock on a web app of my own. It finished about 100 tasks, and I merged most of them with a score of 4 or 5 out of 5. What went wrong on the way is written down too, <a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/LESSONS.md">18 lessons with their fixes</a>.</p>
+<p class="proof">I ran this around the clock on a web app of my own: about 100 tasks finished, most merged with a score of 4 or 5 out of 5. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/LESSONS.md">Read the 18 lessons</a>.</p>
 </section>
 
-<section class="who" id="agents"><h2>The agents, and the model behind each one</h2>
-<p class="lead">You do not need the best model everywhere. Pay for judgement at the start and the end, use an affordable model for the typing in between, and use no AI at all where a script can decide.</p>
-<table><thead><tr><th>Part</th><th>What it does</th><th>Model to put behind it</th><th>Why</th><th>In my factory</th></tr></thead><tbody>
-<tr id="who-boss"><th>Superboss</th><td>Plans, writes the tasks, reads every changed line, merges and puts the app live</td><td><b>The strongest you have</b>, such as Claude Opus</td><td>Vague tasks in, bad code out. Its judgement decides everything</td><td><code>opus</code><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/AUTOPILOT.md">Its routine</a></td></tr>
-<tr id="who-workers"><th>Worker</th><td>Builds one task in its own copy of the app. Cannot merge or deploy</td><td><b>Fast and affordable</b>, such as Cursor's auto or Claude Sonnet</td><td>It does most of the typing, and the checks catch a weak first draft</td><td><code>auto</code><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/run-task.sh">The runner</a></td></tr>
-<tr id="who-last"><th>Last try</th><td>Takes over when a worker has failed several times</td><td><b>One size stronger</b> than your worker</td><td>You pay for the better model only on the hard tasks</td><td><code>claude-sonnet-5-5-high</code></td></tr>
-<tr id="who-reviewer"><th>Reviewer</th><td>Compares the change with the task, point by point. Reads only</td><td><b>Strong, from another maker</b> than the worker</td><td>Two models from different makers are less likely to miss the same mistake</td><td><code>gpt-5.3-codex-high</code></td></tr>
-<tr id="who-inspector"><th>Inspector</th><td>Looks for security, speed and wording problems when a worker is free</td><td><b>The cheapest that can read code</b></td><td>It is often wrong, so the boss confirms every finding</td><td><code>auto</code><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/tree/main/factory/audits">7 inspections</a></td></tr>
-<tr id="who-verifier" class="plain"><th>Verifier</th><td>Runs all the tests again and decides if the work passes</td><td><b>No AI</b>, a script</td><td>Tests give the same answer every time, for free</td><td><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/gate.sh">gate.sh</a></td></tr>
-<tr id="who-guard" class="plain"><th>Guard</th><td>Refuses "TODO", stubs and skipped tests before they are saved</td><td><b>No AI</b>, a script</td><td>Stopping a shortcut is cheaper than finding it later</td><td><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/.cursor/hooks/factory_guard.py">factory_guard.py</a></td></tr>
-<tr id="who-autopilot" class="plain"><th>Autopilot</th><td>Starts tasks, restarts crashes, waits out limits, every 10 minutes</td><td><b>No AI</b>, a timer</td><td>Something that never sleeps has to be simple</td><td><a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/autopilot.sh">autopilot.sh</a></td></tr>
-</tbody></table>
-<p>Models change every few months, the roles do not. Run <code>agent models</code> to see the names your plan offers today.</p>
+<section class="who" id="agents"><h2>Which model goes behind which agent</h2>
+<p class="lead">Pay for judgement. Save on the typing. Click a machine to see it work.</p>
+<ol class="run" id="floors"></ol>
+<p class="models">The small labels are what I use. Models change every few months, the floors do not: <code>agent models</code> lists the names your plan has today.</p>
 </section>
 
 <section class="steps" id="start"><h2>Start tonight, grow when it works</h2>
-<p class="lead">Do not begin with eight workers. Each step is useful by itself, and you move on when you trust the one before.</p>
+<p class="lead">Three steps. Move on when you trust the one before.</p>
 <ol>
-<li><h3>One long session</h3><p>Write your tasks in one file, start Claude Code inside tmux on a machine that stays on, and give it a loop.</p>
+<li><div class="scene on" data-art="worker"></div><h3>One long session</h3><p>A list of tasks, one agent and a loop, on a machine that stays on.</p>
 <pre><code>tmux new -s night
 claude</code></pre>
-<pre><code>/loop Take the next task from docs/TRACKER.md. Finish it, run the tests, commit, then update "Resume here" in that file. Never deploy. If you need me, write the question down and take the next task.</code></pre><p class="note">"Resume here" is the trick: when the session restarts, it reads that note and carries on. Loops expire after some days, so look in now and then.</p></li>
-<li><h3>One worker and two judges</h3><p>Install the kit and send a single small task through it by hand. Read what the verifier and the reviewer say about it.</p>
-<pre><code>bash factory/run-task.sh T1-my-task auto</code></pre><p class="note">This step teaches you the most. If the result is poor, the task was usually too vague.</p></li>
-<li><h3>The whole factory</h3><p>Turn on the timer, fill the queue, add workers one by one and go to bed.</p>
+<pre><code>/loop Take the next task from docs/TRACKER.md. Finish it, run the tests, commit, then update "Resume here" in that file. Never deploy. If you need me, write the question down and take the next task.</code></pre><p class="note">After a restart it reads "Resume here" and carries on. Loops expire after some days.</p></li>
+<li><div class="scene on" data-art="worker verifier reviewer"></div><h3>One worker, two judges</h3><p>Install the kit and send one small task through by hand.</p>
+<pre><code>bash factory/run-task.sh T1-my-task auto</code></pre><p class="note">Poor result? The task was usually too vague.</p></li>
+<li><div class="scene on" data-art="boss worker worker verifier reviewer autopilot"></div><h3>The whole factory</h3><p>Turn on the timer, fill the queue, go to bed.</p>
 <pre><code>bash ~/ai-factory/install.sh . --timer
 factory/queue.sh add "T2-my-task auto 90"
-bash factory/autopilot.sh status</code></pre><p class="note">One command stops everything at any time: <code>touch ~/.config/factory-autopilot/off</code></p></li>
+bash factory/autopilot.sh status</code></pre><p class="note">Stops everything, any time: <code>touch ~/.config/factory-autopilot/off</code></p></li>
 </ol>
-<div class="task-lesson"><div><h3>The skill that matters: a clear task</h3><p>Workers are only as good as their task. Keep it to about 25 minutes of work and at most six points that somebody could check. Give every fact, because a worker fills gaps with inventions.</p><p>Too vague: "Make the invoice numbers better."</p></div>
+<div class="task-lesson"><div><h3>The skill that matters: a clear task</h3><p class="vague"><small>Too vague</small>"Make the invoice numbers better."</p><ul><li><b>25</b> minutes of work, about</li><li><b>6</b> points to check, at most</li><li><b>0</b> facts left out: a worker fills gaps with inventions</li></ul></div>
 <pre><code>Goal: every invoice gets a number like INV-2026-00042
 Done when:
   1. formatInvoiceNumber(2026, 42) returns INV-2026-00042
@@ -91,6 +88,6 @@ Facts: numbers start again at 1 every year</code></pre></div>
 </div>
 <div class="safe"><div><h3>Before you press go</h3><p>The agents may run commands and change code. Give them a machine and a project where that is fine, test data only, and no production passwords.</p></div><div><h3>Keep the bill under control</h3><p>Several agents use far more AI than one chat. Run on plans with a fixed price, leave pay-as-you-go off, and give the factory work that is worth it.</p></div><div><h3>Rather have it built for you?</h3><p>I set up AI agents and automation for teams. <a href="https://harshit.saakura.dev">See my work and get in touch</a>.</p></div></div>
 </div></section>
-</main><footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
-<script src="factory.js"></script><script src="build.js"></script>
+</main><dialog id="box" class="run"><button id="shut">Close</button><div id="inside"></div></dialog><footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
+<script src="factory.js"></script><script src="parts.js"></script><script src="build.js"></script>
 </body></html>

@@ -34,14 +34,13 @@ let now = 0, timer, picked, answer, hold = 0, at = {};
 // ---- build the parts that repeat
 for (let i = 1; i < 5; i++) {
   const w = node('section', 0, 'bay worker'); w.dataset.s = 'w' + i;
-  w.innerHTML = `<svg class="arm" viewBox="0 0 90 90" aria-hidden="true"><path class="base" d="M8 82h38v6H8zM20 62h14v20H20z"/><path class="crate" d="M58 66h24v22H58z"/><g class="a1"><path d="M27 62 36 28"/><g class="a2"><path d="M36 28 68 40"/><path class="grip" d="m68 40-5 10M68 40l8 8"/><circle cx="36" cy="28" r="5"/></g><circle cx="27" cy="62" r="6"/></g></svg><div><h2><a href="#who-workers">Worker ${i}</a></h2><div class="slot"></div><p class="screen"></p><div class="points" aria-hidden="true"></div></div>`;
+  w.innerHTML = `<div class="pic" data-art="worker"></div><div><h2><button>Worker ${i}</button></h2><div class="slot"></div><p class="screen"></p><div class="points" aria-hidden="true"></div></div>`;
   $('floor').append(w);
 }
 const bay = Object.fromEntries([...document.querySelectorAll('[data-s]')].map(b => [b.dataset.s, b])), part = (s, c) => bay[s].querySelector(c);
 const card = {}, screen = {}, away = new Map();  // away: tasks travelling on a belt right now
 for (const k in TASKS) {
   const b = card[k] = node('button', 0, 'task'); b.type = 'button'; b.dataset.k = k; b.append(node('span', TASKS[k][0]), node('small'));
-  b.onclick = () => { picked = picked === k ? null : k; draw(); if (picked) $('about').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
   if (!'si'.includes(k)) $('screens').append(screen[k] = node('i'));
 }
 
@@ -104,17 +103,7 @@ function draw() {
   const next = 10 - Math.floor(now % 10); $('hand').style.transform = `rotate(${now % 10 * 36}deg)`;
   text($('pilot'), dark ? `Everything else is off. I look again in ${next} min.` : `Starts tasks, restarts crashes, waits out limits. Wakes again in ${next} min.`);
 
-  if ($('log').children.length !== lines.length || lines.length === 1) $('log').replaceChildren(...lines.reverse().map(([m, t]) => { const l = node('li'); l.append(node('b', clock(m)), t); return l; }));
-  about();
-}
-let told;
-function about() {
-  const box = $('about'), key = picked + '/' + (picked ? E.filter(e => e[1] === picked && e[0] <= now).length : 0) + answer; if (key === told) return; told = key;
-  const u = node('ul');
-  if (picked) { u.id = 'log2'; E.filter(e => e[1] === picked && e[0] <= now).forEach(e => { const l = node('li'); l.append(node('b', clock(e[0])), NAMES[e[2]] + '. ' + e[3]); u.append(l); });
-    const b = node('button', 'Back to the rules', 'link'); b.onclick = () => { picked = null; draw(); }; box.replaceChildren(node('h2', TASKS[picked][0]), u.children.length ? u : node('p', 'Not started yet. Press play, or drag the time.'), b); return; }
-  ['A task says exactly what "done" looks like before anyone starts.', 'The worker never decides it is finished.', 'The one who builds and the one who judges are different AIs.', 'Failed work restarts in a fresh session with the error, up to a limit.', 'Only the boss can merge or put the app live.', 'No extra AI usage is bought without your yes.'].forEach(t => u.append(node('li', t)));
-  box.replaceChildren(node('h2', 'The rules'), u);
+  $('veil').style.left = pct(now);
 }
 
 // ---- belts, measured from where the machines stand
@@ -153,9 +142,9 @@ const stop = () => { clearInterval(timer); timer = 0; $('play').textContent = no
 $('play').onclick = () => { if (timer) { stop(); return draw(); } if (now >= 540) { now = 0; answer = null; } hold = 0; $('play').textContent = 'Pause'; if (!wide || bay.pilot.getBoundingClientRect().bottom > innerHeight) document.querySelector('.bar').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); timer = setInterval(tick, 60); draw(); };
 // quick through the quiet hours, with a stop to read whenever something is said
 function tick() {
-  if (hold > 0) return hold--; const next = E.find(e => e[0] > now)[0]; now = Math.min(next, now + (next - now > 40 ? 5 : 2)); if (now >= 540) stop(); draw();
+  if (box.open) return; if (hold > 0) return hold--; const next = E.find(e => e[0] > now)[0]; now = Math.min(next, now + (next - now > 40 ? 5 : 2)); if (now >= 540) stop(); draw();
   if (now === next) hold = E.some(e => e[0] === now && e[4]) ? 26 : 8;
 }
 for (const b of $('ask').children) b.onclick = () => { answer = b.dataset.a === 'yes' ? 'yes, restock it' : 'no, leave the stock'; draw(); $('play').focus({ preventScroll: true }); };
 $('time').oninput = e => { now = +e.target.value; hold = 0; if (now < 540) answer = null; draw(); if (!timer) stop(); }; $('end').onclick = () => { now = 540; stop(); draw(); };
-draw(); new ResizeObserver(lay).observe($('board')); document.fonts.ready.then(lay); window.ready = true;
+new ResizeObserver(lay).observe($('board')); document.fonts.ready.then(lay);
