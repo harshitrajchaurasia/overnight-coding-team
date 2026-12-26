@@ -1,14 +1,47 @@
-# A coding team that works overnight
+# An AI factory that codes overnight
 
-One AI plans and reviews. Up to eight others build, each in its own private copy of the app. A script checks every result, a different AI reviews it, and nobody gets to say "done" about their own work. A timer keeps it going through usage limits, crashes and quiet hours.
+You leave a list of tasks in the evening. A boss agent plans them, worker agents build them side by side, a script tests every result, a second AI reviews it, and only the boss can merge. By morning the finished work is in your app.
 
 **[Watch a simulated night in your browser](https://harshitrajchaurasia.github.io/overnight-coding-team/)**
 
-![A simulated night on the task board](docs/preview.png)
+![The factory in the middle of a night](docs/preview.png)
 
 I built this for a web app of my own and ran it around the clock: about 100 tasks, most of them merged with a score of 4 or 5 out of 5. This is the project-neutral version, with the lessons from 18 things that went wrong.
 
-It needs a Linux machine, Claude Code and the Cursor CLI. The planner is called the **superboss** in the files, and the kit is called the **factory**.
+## How the parts work together
+
+This is the orchestrator and workers pattern (one agent leads, many build), with separate parts that judge the work.
+
+```mermaid
+flowchart LR
+  You([You]) -- list, answers --> Boss[Superboss<br>plans, reviews, merges]
+  Boss -- questions --> You
+  Boss -- clear tasks --> Queue[(Queue)]
+  Queue --> W1[Worker 1]
+  Queue --> W2[Worker 2]
+  Queue --> W8[Worker ... 8]
+  W1 & W2 & W8 --> V{Verifier<br>runs the tests}
+  V -- fails --> Again[Fresh worker session<br>with the error]
+  V -- passes --> R{Reviewer<br>a different AI}
+  R -- incomplete --> Again
+  Again --> V
+  R -- complete --> Boss
+  Boss -- merge and deploy --> App[(The app)]
+  Auto((Autopilot<br>every 10 min)) -. starts, restarts, waits out limits .-> Queue
+  Auto -. keeps alive .-> Boss
+```
+
+| Part | What it is | Its job | Where |
+|---|---|---|---|
+| Superboss | Claude Code session that never ends | Writes tasks, reads every diff, merges, deploys. The only one that touches the real app | `factory/AUTOPILOT.md` |
+| Workers | Up to 8 Cursor agents at once | Build one task each, in a private copy with its own database. Cannot merge or deploy | `factory/run-task.sh` |
+| Guard | Python hook beside every worker | Refuses "TODO", stubs and skipped tests before they are saved | `.cursor/hooks/factory_guard.py` |
+| Verifier | Bash script, no AI | Runs all tests again. The worker never decides it is done | `factory/gate.sh` |
+| Reviewer | A different AI model, read only | Marks every point of the task as met or not met | `factory/run-task.sh` |
+| Autopilot | Linux timer, every 10 minutes | Starts tasks, restarts crashes, waits out usage limits, sends free workers on inspections | `factory/autopilot.sh` |
+| You | The owner | Answer real business questions. Nothing stops while it waits | `factory/ask-owner.sh` |
+
+It needs a Linux machine, Claude Code and the Cursor CLI.
 
 **To set it up with an LLM:** open `START-HERE-PROMPT.md`, paste it into Claude Code (or another coding agent) running in your other
 project, and point it at this folder. It does the steps below with you.

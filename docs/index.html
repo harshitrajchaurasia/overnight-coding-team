@@ -1,78 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A coding team that works overnight</title><meta name="description" content="Watch one simulated night: AI coding agents build tasks in parallel, a checker proves each one works and a second AI reviews it.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312183f'/><circle cx='24' cy='8' r='4' fill='%23fdf3d3'/><path d='M5 10h15v22H5z' fill='%23262c55'/><path d='M8 13h4v4H8zM14 19h4v4h-4zM8 25h4v4H8z' fill='%23ffd76a'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<title>An AI factory that codes overnight</title><meta name="description" content="Watch AI agents work together for one simulated night: a boss agent plans, worker agents build side by side, a script tests, a second AI reviews and only the boss can merge.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312183f'/><circle cx='25' cy='7' r='3.5' fill='%23fdf3d3'/><path d='M3 30V16l8-6v6l8-6v6h10v14z' fill='%233a3f7c'/><path d='M7 20h5v5H7zM15 20h5v5h-5z' fill='%23ffd76a'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body><main>
-<div class="sky" id="sky"><div class="moon"></div><div class="intro"><h1>A coding team that works overnight</h1>
-<p>Leave a list of tasks in the evening and wake up to finished work. AI builders each work in a private copy of the app, a script tests what they made, a different AI reviews it, and nobody gets to say "done" about their own work. Press play to watch a made-up night.</p>
-<div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button></div>
+<div class="sky" id="sky"><div class="moon"></div><div class="intro"><h1>An AI factory that codes overnight</h1>
+<p>One boss agent turns your list into clear tasks. Worker agents build them side by side, a script tests every result, a different AI reviews it, and only the boss can merge. Press play to watch a made-up night.</p></div>
+<div class="bar"><span id="clock">22:00</span><button id="play">Play the night</button><input type="range" id="time" min="0" max="540" value="0" aria-label="Time of night"><button id="end">Skip to morning</button>
 <div class="now"><p id="now" aria-live="polite"></p><span id="ask" hidden><button data-a="yes">Yes, restock it</button><button data-a="no">No, leave the stock</button></span></div></div>
-<div class="board" id="board"></div></div>
-<p class="key"><span><i></i>A task</span><span><i class="back"></i>Sent back to be fixed</span><span><i class="off"></i>Paused</span><span><i class="ask"></i>Waiting for you</span><span>Click a lit window to follow that task.</span></p>
+
+<div class="board" id="board">
+<div class="wall top"></div><div class="wall low"></div><svg id="belts" aria-hidden="true"></svg>
+<section class="you" data-s="owner"><svg class="house" viewBox="0 0 80 64" aria-hidden="true"><path class="roof" d="M4 32 40 5l36 27z"/><path class="body" d="M12 31h56v32H12z"/><path class="pane" d="M22 38h15v13H22z"/><path class="door" d="M47 40h12v23H47z"/></svg><div><h2><a href="#who-you">You</a></h2><p id="you"></p><div class="slot"></div></div></section>
+<section class="bay boss" data-s="boss"><div><h2><a href="#who-boss">Superboss</a></h2><p>The orchestrator agent</p><p class="says" id="boss"></p></div><div class="monitors" aria-hidden="true"><div class="wallscreens" id="screens"></div><p>One screen per task</p></div><div class="slot"></div></section>
+<section class="bay app" data-s="done"><h2><a href="#who-boss">The app</a></h2><p>Merged work</p><div class="slot"></div></section>
+<section class="bay queue" data-s="queue"><h2><a href="#who-queue">Queue</a></h2><p>Tasks ready to start</p><div class="slot"></div></section>
+<div class="floor" id="floor"></div>
+<section class="bay gate" data-s="check"><h2><a href="#who-verifier">Verifier</a></h2><p>A script, no AI</p><svg viewBox="0 0 150 74" aria-hidden="true"><path class="frame" d="M26 72V14a8 8 0 0 1 8-8h82a8 8 0 0 1 8 8v58"/><path class="frame" d="M4 72h142"/><path class="head" d="M56 0h38v13H56z"/><path class="crate" d="M56 38h38v30H56z"/><path class="beam" d="M34 14h82"/></svg><div class="slot"></div><ul class="checks"></ul></section>
+<section class="bay gate" data-s="review"><h2><a href="#who-reviewer">Reviewer</a></h2><p>A different AI model</p><svg viewBox="0 0 150 74" aria-hidden="true"><path class="sheet" d="M46 4h58v68H46z"/><path class="text" d="M54 16h40M54 26h32M54 36h42M54 46h28M54 56h38"/><g class="lens"><circle cx="70" cy="26" r="14"/><path d="m80 36 14 14"/></g></svg><div class="slot"></div><ul class="checks"></ul></section>
+<section class="bay pilot" data-s="pilot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="hand" d="M20 20V9"/></svg><h2><a href="#who-autopilot">Autopilot</a></h2><p id="pilot"></p></section>
+</div></div>
+<p class="key"><span><i></i>A task</span><span><i class="back"></i>Sent back to be fixed</span><span><i class="ask"></i>Waiting for you</span><span>Click a task to follow it, or a name to see what that part does.</span></p>
 <div class="below"><section><h2>What happened</h2><ul id="log" tabindex="0" aria-label="What happened, newest first"></ul></section><section id="about"></section></div>
+<section class="who"><h2>Who does what</h2>
+<p>This is the orchestrator and workers pattern: one agent leads, many build, and separate parts judge the work.</p>
+<dl>
+<div id="who-boss"><dt>Superboss</dt><dd>Writes the tasks, reads every changed line, merges and puts the app live. The only one allowed to touch the real app.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/AUTOPILOT.md">Claude Code session</a></dd></div>
+<div id="who-queue"><dt>Queue</dt><dd>Each task says what "done" looks like, in up to six points anyone can check, and which files may change.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/tasks/TEMPLATE.md">Task template</a></dd></div>
+<div id="who-workers"><dt>Workers</dt><dd>Up to eight at once in the real kit, four in this demo. One task each, with their own copy of the code and their own database. They cannot merge or deploy.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/run-task.sh">Cursor agents</a></dd></div>
+<div id="who-guard"><dt>Guard</dt><dd>Sits beside every worker and refuses lazy edits such as "TODO" or a skipped test, before they are saved.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/.cursor/hooks/factory_guard.py">Python hook</a></dd></div>
+<div id="who-verifier"><dt>Verifier</dt><dd>Runs all the tests again by itself. If one fails, a fresh worker session gets the task and the error.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/gate.sh">Bash script</a></dd></div>
+<div id="who-reviewer"><dt>Reviewer</dt><dd>Compares the change with the task, point by point. It is a different AI, because AIs are too kind to their own work.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/docs/FACTORY.md">Read-only agent</a></dd></div>
+<div id="who-autopilot"><dt>Autopilot</dt><dd>Wakes every ten minutes, starts tasks, restarts crashed runs and waits out usage limits. Free workers inspect the app for problems.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/autopilot.sh">Linux timer</a></dd></div>
+<div id="who-you"><dt>You</dt><dd>Leave a list, go to sleep. Only real business questions reach you, and the factory keeps working while it waits for the answer.<a href="https://github.com/harshitrajchaurasia/overnight-coding-team/blob/main/factory/ask-owner.sh">Phone alert</a></dd></div>
+</dl></section>
 </main><footer>Built by <a href="https://harshit.saakura.dev">Harshit Chaurasia</a> with Bash, Python, Claude Code and Cursor CLI. This page plays a made-up night. The kit in the repository runs the real thing. <a href="https://github.com/harshitrajchaurasia/overnight-coding-team">Read the code</a></footer>
-<script>
-const $=i=>document.getElementById(i);
-const COLS=[['queue','Waiting','The list you left'],['build','Building','Up to 4 at once'],['check','Checking','A script runs the tests'],['review','Review','A different AI reads it'],['done','Merged','Finished, in the app']];
-const TASKS={a:'Password reset email',b:'Export orders to Excel',c:'Search products page',d:'Dark mode',e:'Faster home page',f:'Refund button',g:'Weekly sales report',h:'Fix the date on invoices'};
-// minute after 22:00, task, column, note on the card, line in the log, sent back?
-const E=[[3,'h','build','Builder 1','Four builders start, each with its own copy of the app and its own database.'],[3,'a','build','Builder 2'],[3,'b','build','Builder 3'],[3,'c','build','Builder 4'],
-[21,'h','check','Tests running'],[24,'h','review','Tests pass'],[24,'d','build','Builder 1','A builder is free, so Dark mode starts.'],[33,'h','done','First try','The invoice date fix is merged on the first try.'],
-[41,'a','check','Tests running'],[46,'a','build','Pass 2: a test fails','The checker found a failing test in Password reset email. A fresh builder gets the task and the error.',1],
-[52,'b','check','Tests running'],[58,'b','review','Tests pass'],[71,'b','build','Pass 2: totals row missing','The reviewer read the Excel export against the request. The totals row is missing, so it goes back.',1],
-[78,'c','build','Unfinished code refused','A builder tried to save "TODO: handle empty search". The guard refused the edit and it wrote the real code.'],
-[89,'a','check','Tests running'],[94,'a','review','Tests pass'],[104,'c','check','Tests running'],[106,'a','done','Second try','Password reset email is merged.'],[106,'e','build','Builder 2'],
-[110,'c','review','Tests pass'],[121,'c','done','First try','The search on the products page is merged.'],[121,'f','build','Builder 4'],[133,'b','check','Tests running'],[139,'b','review','Tests pass'],
-[150,'b','done','Second try','The Excel export is merged, now with the totals row.'],[150,'g','build','Builder 3'],
-[172,null,null,null,'The AI plan reaches its usage limit. New work pauses. Nothing is lost and nothing extra is bought.'],[172,'d','build','Paused'],[172,'e','build','Paused'],[172,'f','build','Paused'],[172,'g','build','Paused'],
-[290,null,null,null,'The limit resets at 02:50. The timer notices and carries on.'],[290,'d','build','Builder 1'],[290,'e','build','Builder 2'],[290,'f','build','Builder 4'],[290,'g','build','Builder 3'],
-[318,'d','check','Tests running'],[325,'d','review','Tests pass'],[340,'d','done','First try','Dark mode is merged.'],[347,'e','check','Tests running'],[352,'e','build','Restarted after a crash','The home page run crashed. The timer sees it within ten minutes and starts it again.',1],
-[366,'f','queue','Needs your answer','Refund button: "Should a refund also restock the item?" That is a business decision, so it asks you and works on something else.'],[381,'g','check','Tests running'],[388,'g','review','Tests pass'],[402,'g','done','First try','Weekly sales report is merged.'],
-[431,'e','check','Tests running'],[437,'e','review','Tests pass'],[452,'e','done','Second try','Faster home page is merged.'],[540,null,null,null,'Good morning. Seven tasks are merged. One needs you: should a refund also restock the item?']];
-const clock=m=>String((22+Math.floor(m/60))%24).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
-const node=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let now=0,timer,picked,shown,answer,hold=0;
-const SKY=[[0,'#2b2a5e','#d9776b'],[80,'#12183f','#4a3f7d'],[300,'#0b102f','#1f2960'],[430,'#1c2c66','#8a5f86'],[540,'#2d62a3','#f3b27a']];
-function sky(){
-  let i=1; while(SKY[i][0]<now) i++; const [m0,a,b]=SKY[i-1],[m1,c,d]=SKY[i], p=100*(now-m0)/(m1-m0), t=now/540, s=$('sky').style;
-  s.setProperty('--sky1',`color-mix(in oklab, ${c} ${p}%, ${a})`); s.setProperty('--sky2',`color-mix(in oklab, ${d} ${p}%, ${b})`);
-  s.setProperty('--mx',78+t*14+'%'); s.setProperty('--my',6.4-Math.sin(t*Math.PI)*5+'rem'); s.setProperty('--mo',Math.min(1,(540-now)/120));
-}
-function draw(){
-  sky(); $('clock').textContent=clock(now); $('time').value=now; $('time').setAttribute('aria-valuetext',clock(now));
-  const seen=E.filter(e=>e[0]<=now).length+'/'+picked+answer; if(seen===shown) return; shown=seen;  // rebuild only when something changed, so clicks never miss
-  const at=Object.fromEntries(Object.keys(TASKS).map(k=>[k,{col:'queue',note:'Ready to start'}])), log=[[0,'Eight tasks are waiting. You close your laptop.']], held=document.activeElement?.dataset?.k;
-  for(const [m,k,col,note,line,back] of E){ if(m>now) break; if(k) at[k]={col,note,back,m}; if(line) log.push([m,line]); }
-  if(now>=540&&answer){ at.f={col:'build',note:'Your answer: '+answer,m:541}; log.push([541,'You answered "'+answer+'". A builder starts on the Refund button with that written into the task.']); }
-  $('now').textContent=now?log.at(-1)[1]:'Eight tasks are waiting. You close your laptop.'; $('ask').hidden=!(now>=540&&!answer);
-  const was=new Map([...document.querySelectorAll('.task')].map(b=>[b.dataset.k,b.getBoundingClientRect()]));
-  $('board').replaceChildren(...COLS.map(([id,name,sub])=>{ const c=node('section',0,'col'), head=node('div'), rooms=node('div',0,'rooms'); head.append(node('h2',name),node('p',sub)); c.append(head,rooms);
-    Object.keys(TASKS).filter(k=>at[k].col===id).sort((x,y)=>(at[x].m||0)-(at[y].m||0)).forEach(k=>{ const b=node('button',TASKS[k],'task'+(at[k].back?' back':'')+(at[k].note==='Paused'?' off':'')+(at[k].note==='Needs your answer'?' ask':'')+(picked===k?' on':'')); b.type='button'; b.dataset.k=k; b.setAttribute('aria-pressed',picked===k); b.append(node('small',at[k].note)); b.onclick=()=>{picked=picked===k?null:k;draw();if(picked) $('about').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})}; rooms.append(b); });
-    while(rooms.children.length<8) rooms.append(node('div',0,'room')); return c; }));
-  // the lamps travel from floor to floor instead of jumping
-  if(!calm) for(const b of document.querySelectorAll('.task')){ const a=was.get(b.dataset.k), z=b.getBoundingClientRect(); if(a&&(Math.abs(a.x-z.x)>2||Math.abs(a.y-z.y)>2)) b.animate([{transform:`translate(${a.x-z.x}px,${a.y-z.y}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.35,0,.15,1)'}); }
-  if(held) document.querySelector('[data-k="'+held+'"]')?.focus({preventScroll:true});
-  $('log').replaceChildren(...log.reverse().map(([m,t])=>{const l=node('li');l.append(node('b',clock(m)),t);return l;}));
-  about();
-}
-const back=()=>{const b=node('button','Back to the rules','link');b.onclick=()=>{picked=null;draw()};return b;};
-function about(){
-  const box=$('about'); if(picked){ const u=node('ul'); u.id='log2'; E.filter(e=>e[1]===picked&&e[0]<=now).forEach(e=>u.append(node('li',clock(e[0])+'  '+COLS.find(c=>c[0]===e[2])[1]+'. '+e[3]))); box.replaceChildren(node('h2',TASKS[picked]),u.children.length?u:node('p','Not started yet. Press play, or drag the time.'),back()); return; }
- const u=node('ul');
-  ['A task says exactly what "done" looks like before anyone starts.','The builder never decides it is finished. A script runs the tests again.','The reviewer is a different AI, because AIs are too kind to their own work.','Failed work restarts in a fresh session with the error, up to a limit.','Builders cannot merge or deploy.','No extra AI usage is bought without your yes.'].forEach(t=>u.append(node('li',t)));
-  box.replaceChildren(node('h2','The rules'),u,node('p','Click any lit window to follow that task through the night.'));
-}
-const stop=()=>{clearInterval(timer);timer=0;$('play').textContent=now>=540?'Play again':'Play the night'};
-$('play').onclick=()=>{ if(timer) return stop(); if(now>=540){now=0;answer=null} hold=0; $('play').textContent='Pause'; if(innerWidth<=620) document.querySelector('.bar').scrollIntoView({behavior:calm?'auto':'smooth'}); timer=setInterval(tick,60); };
-// quick through the quiet hours, with a stop to read whenever something is said
-function tick(){
-  if(hold>0) return hold--; const next=E.find(e=>e[0]>now)[0]; now=Math.min(next,now+(next-now>20?5:1.5)); draw();
-  if(now===next) hold=E.some(e=>e[0]===now&&e[4])?28:6; if(now>=540) stop();
-}
-for(const b of $('ask').children) b.onclick=()=>{answer=b.dataset.a==='yes'?'yes, restock it':'no, leave the stock';draw();$('play').focus({preventScroll:true})};
-$('time').oninput=e=>{now=+e.target.value;hold=0;if(now<540)answer=null;draw();if(!timer)stop()}; $('end').onclick=()=>{now=540;stop();draw()};
-draw(); window.ready=true;
-</script></body></html>
+<script src="factory.js"></script>
+</body></html>
